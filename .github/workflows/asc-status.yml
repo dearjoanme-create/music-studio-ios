@@ -1,0 +1,33 @@
+# 查詢 TestFlight 各版本狀態（處理中、過期、加密申報、內部測試狀態）
+name: 查詢 TestFlight 狀態
+on: workflow_dispatch
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pyjwt cryptography requests
+      - env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        shell: python
+        run: |
+          import os, time, jwt, requests, json
+          tok = jwt.encode({"iss": os.environ["ISSUER"], "iat": int(time.time()), "exp": int(time.time()) + 1100,
+                            "aud": "appstoreconnect-v1"}, os.environ["P8"], algorithm="ES256",
+                           headers={"kid": os.environ["KEY_ID"], "typ": "JWT"})
+          H = {"Authorization": f"Bearer {tok}"}
+          API = "https://api.appstoreconnect.apple.com/v1"
+          g = lambda u: requests.get(API + u, headers=H).json()
+          app = g("/apps?filter[bundleId]=com.alab.musicstudio")["data"][0]
+          b = g(f"/builds?filter[app]={app['id']}&sort=-uploadedDate&limit=5&include=buildBetaDetail,preReleaseVersion")
+          inc = {(i["type"], i["id"]): i["attributes"] for i in b.get("included", [])}
+          for x in b["data"]:
+              a = x["attributes"]
+              d = inc.get(("buildBetaDetails", x["relationships"]["buildBetaDetail"]["data"]["id"]), {})
+              print("BUILD", a["version"], "上傳", a["uploadedDate"], "處理", a["processingState"], "過期", a["expired"],
+                    "加密", a.get("usesNonExemptEncryption"), "最低iOS", a.get("minOsVersion"),
+                    "內部", d.get("internalBuildState"), "外部", d.get("externalBuildState"))
+          for grp in g(f"/apps/{app['id']}/betaGroups")["data"]:
+              print("GROUP", grp["attributes"]["name"], "內部" if grp["attributes"]["isInternalGroup"] else "外部",
+                    "自動給新版", grp["attributes"].get("hasAccessToAllBuilds"))
