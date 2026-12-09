@@ -3805,7 +3805,7 @@ function ensureTypingTrack() {
   }
   if (!t) {
     t = addTrack({ type: 'midi', source: 'typing', name: uniqueName('鍵盤彈奏'), instrument: 'acoustic_grand_piano', program: 0, notes: [] });
-    toast('已新增一條「鍵盤彈奏」音符軌，按錄音鍵（或 Enter）就能開始錄。', 'ok', 5000);
+    toast('已新增一條「鍵盤彈奏」音符軌，' + (IS_IOS ? '按上方紅色的錄音鍵就能開始錄。' : '按錄音鍵（或 Enter）就能開始錄。'), 'ok', 5000);
   }
   TYPING.trackId = t.id;
   armTyping(t);
