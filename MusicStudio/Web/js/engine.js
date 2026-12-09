@@ -56,10 +56,24 @@ class Sampler {
     this.name = name;
     this.buffers = new Map();
     this.fallback = false;
-    this.ready = this.load();
+    // 最多等 30 秒：網路卡住時不要讓播放、錄音一直等下去（用已經下載好的部分，或先用合成音）
+    this.ready = Promise.race([this.load(), new Promise(r => setTimeout(r, 30000))]).then(() => {
+      if (!this.done && !this.buffers.size && !this.fallback) {
+        this.fallback = true;
+        this.engine.onWarn?.(`「${INST_BY_NAME[this.name]?.label || this.name}」音色下載太久，暫時用合成音代替`);
+      }
+    });
   }
   async load() {
     const ctx = this.engine.ctx;
+    // iOS 的 decodeAudioData 有時候不回應：用舊的回呼寫法，再加上逾時
+    const decode = (buf) => new Promise((res, rej) => {
+      const to = setTimeout(() => rej(new Error('decode timeout')), 8000);
+      try {
+        const p = ctx.decodeAudioData(buf, (b) => { clearTimeout(to); res(b); }, (e) => { clearTimeout(to); rej(e || new Error('decode')); });
+        p?.catch?.(() => {});
+      } catch (e) { clearTimeout(to); rej(e); }
+    });
     try {
       const r = await fetch(`/api/samples/${this.name}`);
       if (!r.ok) throw new Error('download');
@@ -75,10 +89,11 @@ class Sampler {
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
         try {
-          this.buffers.set(midi, await ctx.decodeAudioData(bytes.buffer));
+          this.buffers.set(midi, await decode(bytes.buffer));
         } catch { /* 單一音壞掉就略過 */ }
       }));
       if (!this.buffers.size) throw new Error('empty');
+      this.done = true;
     } catch (e) {
       this.fallback = true;
       this.engine.onWarn?.(`「${INST_BY_NAME[this.name]?.label || this.name}」音色下載失敗，暫時用合成音代替（連上網路後重開即可）`);

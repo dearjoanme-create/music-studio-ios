@@ -1366,7 +1366,8 @@ async function startTransport(from, countIn = 0, { isRec = false, soloId = null,
   if (S.proj.chords?.length) pending.push(engine.sampler('acoustic_grand_piano').ready);
   if (pending.length) {
     const slow = setTimeout(() => busy('準備音色中…（第一次使用某個樂器需要下載）'), 400);
-    await Promise.all(pending);
+    // 最多等 35 秒（每個音色自己也有逾時），不會一直卡住
+    await Promise.race([Promise.all(pending), new Promise(r => setTimeout(r, 35000))]);
     clearTimeout(slow); busy(null);
   }
   const t0 = ctx.currentTime + 0.12;
@@ -1775,11 +1776,17 @@ async function selfCheck(t) {
   // 錄音：按下錄音鍵後，播放線要開始跑
   S.armedId = t.id; renderTracks(); layout();
   const p0 = S.playhead;
-  const go = startRecording();
-  await Promise.race([go, sleep(3000)]);
+  const tStart = performance.now();
+  startRecording();
+  // 第一次要下載音色，最多等 45 秒
+  while (!S.playing && performance.now() - tStart < 45000) await sleep(200);
+  const waited = Math.round(performance.now() - tStart);
+  const p1 = S.playhead;
   await sleep(1500);
-  const ok = !!S.recording && S.playing && Math.abs(S.playhead - p0) > 0.2;
-  res.push(ok ? '錄音OK' : `錄音沒開始(rec=${!!S.recording},play=${S.playing},${p0.toFixed(2)}→${S.playhead.toFixed(2)})`);
+  const ok = !!S.recording && S.playing && Math.abs(S.playhead - p1) > 0.2;
+  const inst = [...engine.samplers.values()].filter(x => x.buffers).map(x => `${x.name}:${x.buffers.size}${x.fallback ? '合成' : ''}`).join(',');
+  res.push(ok ? `錄音OK(等${waited}ms)` : `錄音沒開始(rec=${!!S.recording},play=${S.playing},等${waited}ms,${p0.toFixed(2)}→${S.playhead.toFixed(2)})`);
+  res.push('音色[' + inst + ']');
   if (S.recording) await stopRecording(); else if (S.playing) stopTransport();
   disarm(); renderTracks(); layout();
   showSelfCheck('自我檢查：' + res.join('／'));
