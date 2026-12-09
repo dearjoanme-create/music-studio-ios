@@ -1,0 +1,45 @@
+# 建立內部測試群組 myself（新版本自動給），並把報價單 App 的測試員加進來
+name: 設定 TestFlight 內部測試群組
+on: workflow_dispatch
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install pyjwt cryptography requests
+      - env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        shell: python
+        run: |
+          import os, time, jwt, requests, sys
+          tok = jwt.encode({"iss": os.environ["ISSUER"], "iat": int(time.time()), "exp": int(time.time()) + 1100,
+                            "aud": "appstoreconnect-v1"}, os.environ["P8"], algorithm="ES256",
+                           headers={"kid": os.environ["KEY_ID"], "typ": "JWT"})
+          H = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+          API = "https://api.appstoreconnect.apple.com/v1"
+          def call(m, u, **kw):
+              r = requests.request(m, API + u, headers=H, **kw)
+              print(m, u.split("?")[0], r.status_code)
+              if r.status_code >= 300: print(r.text)
+              return r
+          app = call("GET", "/apps?filter[bundleId]=com.alab.musicstudio").json()["data"][0]
+          quote = call("GET", "/apps?filter[bundleId]=com.alab.quoteapp").json()["data"][0]
+          src = [g for g in call("GET", f"/apps/{quote['id']}/betaGroups").json()["data"] if g["attributes"]["isInternalGroup"]][0]
+          testers = call("GET", f"/betaGroups/{src['id']}/betaTesters").json()["data"]
+          print("測試員：", [t["attributes"].get("email") for t in testers])
+          groups = [g for g in call("GET", f"/apps/{app['id']}/betaGroups").json()["data"] if g["attributes"]["isInternalGroup"]]
+          if groups:
+              gid = groups[0]["id"]
+          else:
+              r = call("POST", "/betaGroups", json={"data": {"type": "betaGroups",
+                  "attributes": {"name": "myself", "isInternalGroup": True, "hasAccessToAllBuilds": True},
+                  "relationships": {"app": {"data": {"type": "apps", "id": app["id"]}}}}})
+              if r.status_code >= 300: sys.exit(1)
+              gid = r.json()["data"]["id"]
+          r = call("POST", f"/betaGroups/{gid}/relationships/betaTesters",
+                   json={"data": [{"type": "betaTesters", "id": t["id"]} for t in testers]})
+          builds = call("GET", f"/builds?filter[app]={app['id']}&limit=5").json()["data"]
+          call("POST", f"/betaGroups/{gid}/relationships/builds",
+               json={"data": [{"type": "builds", "id": b["id"]} for b in builds]})
+          sys.exit(0 if r.status_code < 300 else 1)
