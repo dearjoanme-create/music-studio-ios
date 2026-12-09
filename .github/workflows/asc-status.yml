@@ -30,4 +30,5 @@ jobs:
                     "內部", d.get("internalBuildState"), "外部", d.get("externalBuildState"))
           for grp in g(f"/apps/{app['id']}/betaGroups")["data"]:
               print("GROUP", grp["attributes"]["name"], "內部" if grp["attributes"]["isInternalGroup"] else "外部",
-                    "自動給新版", grp["attributes"].get("hasAccessToAllBuilds"))
+                    "自動給新版", grp["attributes"].get("hasAccessToAllBuilds"),
+                    "測試員", [t["attributes"].get("email") for t in g(f"/betaGroups/{grp['id']}/betaTesters")["data"]])
