@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎻</text></svg>">
+<title>AI 編曲工作室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=2.6">
+</head>
+<body>
+<header id="topbar">
+  <div class="group project">
+    <div class="logo"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2B35B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div>
+    <div class="proj-col">
+      <span class="app-name">AI 編曲工作室</span>
+      <div class="proj-line">
+        <select id="projSelect" title="切換歌曲"></select>
+        <button class="icon ghost" id="btnNewProj" title="新增一首歌"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+        <button class="icon ghost" id="btnProjMenu" title="歌曲選項"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="group transport">
+    <button class="icon ghost tbtn" id="btnHome" title="回到開頭（Home）"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20 9 12l10-8v16Z"></path><path d="M5 19V5"></path></svg></button>
+    <button class="tbtn play" id="btnPlay" title="播放／停止（空白鍵）"></button>
+    <button class="tbtn rec" id="btnRec" title="錄音（R）"><span class="rec-dot"></span></button>
+  </div>
+
+  <div class="lcd">
+    <div class="lcd-cell"><span class="lcd-lbl">小節 · 拍</span><span class="lcd-val clock" id="clock">001 · 1</span></div>
+    <div class="lcd-sep"></div>
+    <div class="lcd-cell"><span class="lcd-lbl">速度</span><input type="number" id="bpm" class="lcd-input" min="30" max="260" step="1" title="速度（BPM）"></div>
+    <div class="lcd-sep"></div>
+    <div class="lcd-cell"><span class="lcd-lbl">拍號</span>
+      <select id="timeSig" class="lcd-input" title="拍號">
+        <option value="4/4">4/4</option><option value="3/4">3/4</option>
+        <option value="2/4">2/4</option><option value="6/8">6/8</option>
+      </select></div>
+    <div class="lcd-sep"></div>
+    <div class="beat-dots" id="beatDots" title="視覺節拍器"></div>
+  </div>
+
+  <div class="group tempo">
+    <button id="btnMetro" class="soft" title="節拍器設定"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8l-2-17h-4L8 21Z"></path><path d="m12 13 5-7"></path></svg> 節拍器</button>
+    <button class="toggle soft" id="btnCountIn" title="錄音前先數一小節">預備拍</button>
+  </div>
+
+  <div class="group right">
+    <span id="saveState" class="save-state">已儲存</span>
+    <span id="midiLed" class="led" title="USB 鍵盤訊號"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M7 5v8M12 5v8M17 5v8"></path></svg></span>
+    <button class="icon ghost" id="btnUndo" title="復原（Ctrl+Z）"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg></button>
+    <button class="icon ghost" id="btnRedo" title="重做（Ctrl+Y）"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"></path><path d="M20 9H9a5 5 0 0 0 0 10h3"></path></svg></button>
+    <button id="btnMaster" class="soft" title="整首歌的最後修飾：讓音量、質感更像成品"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"></path></svg> <span id="masterLabel">最後修飾</span></button>
+    <button id="btnExport" class="soft strong" title="匯出 MP3、WAV、分軌、MIDI、樂譜"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg> 匯出</button>
+    <button class="icon ghost" id="btnSettings" title="設定"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"></path></svg></button>
+  </div>
+</header>
+
+<div id="toolbar2">
+  <span class="tb-label">新增</span>
+  <button id="addMic" class="tb-btn ios-hide"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5CC8F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><path d="M12 17v5"></path></svg> 錄音軌</button>
+  <button id="addUsb" class="tb-btn"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A98BF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M7 5v8M12 5v8M17 5v8"></path></svg> USB 鍵盤軌</button>
+  <button id="addImport" class="tb-btn ios-hide"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B9BDC6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-8l-2-3H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1Z"></path></svg> 匯入音檔</button>
+  <button id="addBlank" class="tb-btn"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B9BDC6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg> 空白音符軌</button>
+  <button id="addDrummer" class="tb-btn"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FF7A90" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="8" ry="3"></ellipse><path d="M4 9v6c0 1.7 3.6 3 8 3s8-1.3 8-3V9"></path><path d="m3 3 6 5M21 3l-6 5"></path></svg> 自動鼓手</button>
+  <div class="tb-sep"></div>
+  <button id="btnTyping" class="tb-btn" title="沒接電鋼琴時，用電腦鍵盤彈琴（A S D F… 是白鍵）"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B9BDC6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg> <span id="btnTypingLabel">電腦鍵盤彈琴</span></button>
+  <button id="btnBt" class="tb-btn ios-only" title="配對藍牙鋼琴或藍牙 MIDI 鍵盤">🎹 藍牙鋼琴</button>
+  <input type="file" id="importFile" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a" hidden>
+  <div class="tb-sep"></div>
+  <button id="btnSplit" class="tb-btn" title="在播放線的位置把錄音切開（S）"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B9BDC6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"></path></svg> 切割</button>
+  <label class="check inline" title="刪掉中間一段錄音後，後面的錄音自動往前接起來"><input type="checkbox" id="rippleChk"> 刪除後接起來</label>
+  <div class="tb-flex"></div>
+  <button id="aiOpen" class="ai-btn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C3B0FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"></path></svg> AI 作曲助手</button>
+</div>
+
+<main id="main">
+  <div id="arrange">
+    <div id="arrangeContent">
+      <div class="row ruler-row">
+        <div class="hdr ruler-hdr">
+          <button id="selAll" class="small-btn" title="選取所有音軌（Ctrl+A）">☑ 全選</button>
+          <span class="muted">縮放</span>
+          <input type="range" id="zoom" min="20" max="200" value="60">
+        </div>
+        <canvas id="ruler" height="28"></canvas>
+      </div>
+      <div class="row meta-row" id="secRow">
+        <div class="hdr meta-hdr"><span class="meta-title">段落</span>
+          <button id="secAdd" class="small-btn" title="新增段落">＋ 段落</button></div>
+        <canvas id="secLane" height="26"></canvas>
+      </div>
+      <div class="row meta-row" id="chordRow">
+        <div class="hdr meta-hdr"><span class="meta-title">和弦</span>
+          <span id="keyLabel" class="muted small"></span>
+          <button id="chordSound" class="small-btn" title="播放時要不要聽到和弦">🔊</button></div>
+        <canvas id="chordLane" height="26"></canvas>
+      </div>
+      <div id="trackRows"></div>
+      <div class="scroll-hint" id="scrollHint">畫面左右移動：拖最下面的捲軸（點捲軸空白處會直接跳過去），或按住 <b>Shift</b> 再滾滑鼠滾輪；觸控板可以兩指左右滑。播放時畫面會自動跟著播放線。</div>
+      <div id="playhead"><div class="ph-handle"></div></div>
+      <div id="boxSel" hidden></div>
+    </div>
+    <div id="emptyHint" class="empty-hint">
+      <div class="empty-icon"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F2B35B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div>
+      <p>還沒有音軌。按上方的「錄音軌」或「USB 鍵盤軌」開始。</p>
+      <p class="muted">想先有節奏？按「自動鼓手」，選個風格就會跟著歌曲打鼓。</p>
+      <p class="muted">小提琴、人聲、哼唱 → 錄音軌；電鋼琴接 USB → USB 鍵盤軌</p>
+    </div>
+  </div>
+
+  <div id="selBar" hidden>
+    <span id="selCount"></span>
+    <button id="selMute">🔇 靜音</button>
+    <button id="selSolo">🎧 獨奏</button>
+    <button id="selDup">⧉ 複製</button>
+    <button id="selDelete" class="danger-btn">❌ 刪除</button>
+    <button id="selClear">取消選取</button>
+    <span class="muted small">Shift＋點 選一整串、Ctrl＋點 加選或取消；拖曳任何一段錄音或音符，選取的音軌會一起左右移動</span>
+  </div>
+
+
+  <section id="editor" hidden>
+    <div id="edResizer" title="上下拖曳調整高度（雙擊恢復預設）"></div>
+    <div class="editor-bar">
+      <strong id="edTitle">音符編輯</strong>
+      <select id="edInstrument" title="音色"></select>
+      <label title="點、拖曳音符時會吸到這個格線上">格線 <select id="edSnap">
+        <option value="1">1 拍</option><option value="0.5">1/2 拍</option>
+        <option value="0.25" selected>1/4 拍</option><option value="0.125">1/8 拍</option>
+        <option value="1/3">1/3 拍（八分三連音）</option><option value="1/6">1/6 拍（十六分三連音）</option><option value="2/3">2/3 拍（四分三連音）</option>
+        <option value="0">不對齊</option>
+      </select></label>
+      <label>寬度 <input type="range" id="edZoom" min="16" max="200" value="64"></label>
+      <button id="edPlay" class="primary" title="播放（空白鍵）">▶ 播放</button>
+      <button id="edSolo" title="只播這一軌">🎧 只播這軌</button>
+      <button id="edLoop" title="在尺規上選的那一段裡循環播放（喇叭有開的軌都會播，靜音的不播）">🔁 只播這段</button>
+      <button id="edBox" class="toggle touch-only" title="打開後，在空白處拖動就是框選音符（觸控沒有 Shift 鍵）">⬚ 框選</button>
+      <button id="edFollow" class="toggle on" title="播放時畫面自動跟著播放線翻頁（播放中自己捲動會暫停，下次播放再恢復）">📍 跟著播放線</button>
+      <span class="sep"></span>
+      <button id="edAll">全選</button>
+      <button id="edCopy" title="複製選取的音符（Ctrl+C）">📋 複製</button>
+      <button id="edPaste" title="貼到播放線的位置（Ctrl+V）">📌 貼上</button>
+      <button id="edDup" title="把選取的音符複製一份接在後面（Ctrl+D）">⧉ 重複</button>
+      <button id="edDel">刪除</button>
+      <button id="edQuant" title="把選取的音符（沒選就是全部）對齊拍子：可以先預覽再套用">🎯 對齊拍子</button>
+      <button id="edDown" title="降半音（↓）">♭ 降</button>
+      <button id="edUp" title="升半音（↑）">♯ 升</button>
+      <button id="edCurve" class="toggle" title="顯示／隱藏實際音高曲線">〰 音高曲線</button>
+      <span id="edHint" class="muted hint">點空白處新增・拖曳移動・拖右邊緣改長度・雙擊刪除・Shift+拖曳框選・在最上面的尺規左右拖曳可以選一段</span>
+      <span id="edRangeBox" hidden>
+        <span id="edRangeInfo"></span>
+        <label class="check" title="刪掉這一段之後，後面的音符自動往前接起來"><input type="checkbox" id="edRipple"> 刪除後面往前補</label>
+        <button id="edRangeClear" title="取消選取（Esc）">取消選取</button>
+      </span>
+      <button class="icon close" id="edClose" title="關閉">✕</button>
+    </div>
+    <div id="quantPanel" hidden>
+      <div class="qp-title">🎯 對齊拍子 <span id="qpScope" class="muted small"></span></div>
+      <div class="field"><label>對齊到</label><select id="qpGrid"></select></div>
+      <div class="field"><label>力道</label>
+        <label class="radio"><input type="radio" name="qpStr" id="qpFull" checked> 完全對齊</label>
+        <label class="radio"><input type="radio" name="qpStr" id="qpHalf"> 一半（保留一點人味）</label></div>
+      <label class="check"><input type="checkbox" id="qpClean" checked> 整理長度：清掉太短的碎音、補滿小空隙、修掉重疊</label>
+      <label class="check"><input type="checkbox" id="qpAuto"> 以後錄完音符，自動用這個設定對齊</label>
+      <p id="qpInfo" class="muted small"></p>
+      <p class="muted small">虛線框是原本的位置，紅色是會被清掉的碎音。套用後可以按 Ctrl+Z 復原。</p>
+      <div class="modal-actions">
+        <button id="qpCancel">取消</button>
+        <button id="qpApply" class="primary">套用</button>
+      </div>
+    </div>
+    <div id="rollScroller"><canvas></canvas><div class="spacer"></div></div>
+  </section>
+</main>
+
+<!-- 開始畫面（瀏覽器規定要按一下才能發出聲音） -->
+<div id="startOverlay" class="overlay">
+  <div class="start-card">
+    <div class="big-emoji">🎻</div>
+    <h1>AI 編曲工作室</h1>
+    <p class="muted">錄音・轉音符・AI 作曲・自動伴奏</p>
+    <button id="btnStart" class="primary huge">開始</button>
+  </div>
+</div>
+
+<!-- 設定 -->
+<div id="settingsModal" class="overlay" hidden>
+  <div class="modal">
+    <h2>設定</h2>
+    <section>
+      <h3>🎙 錄音輸入</h3>
+      <div class="field">
+        <select id="setAudioIn"></select>
+        <button id="setAudioPerm">顯示裝置名稱</button>
+      </div>
+      <p class="muted small">電鋼琴如果能透過 USB 傳聲音，也會出現在這個清單裡。</p>
+    </section>
+    <section>
+      <h3>🎹 USB 鍵盤（MIDI）</h3>
+      <div class="field">
+        <select id="setMidiIn"></select>
+        <button id="setMidiRefresh">重新偵測</button>
+      </div>
+      <p id="setMidiStatus" class="muted small"></p>
+    </section>
+    <section>
+      <h3>⏱ 錄音延遲補償</h3>
+      <div class="field">
+        <input type="number" id="setLatency" min="0" max="500" step="1"> 毫秒
+        <button id="setCalibrate">自動校正</button>
+      </div>
+      <p class="muted small">自動校正時：<b>拿掉耳機</b>、把音量開到中等、麥克風靠近喇叭，保持安靜約 4 秒。<br>校正後，錄下來的聲音會自動和節拍、其他音軌對齊。</p>
+    </section>
+    <section>
+      <h3>✨ AI（Gemini）</h3>
+      <div class="field"><label>API key</label><input type="password" id="setApiKey" placeholder="貼上你的 Gemini API key" style="flex:1"></div>
+      <div class="field"><label>模型</label><input type="text" id="setModel" style="flex:1"><button id="setApiTest">測試</button></div>
+      <p class="muted small">到 Google AI Studio（aistudio.google.com）登入，按「Get API key」建立。<br>只會送出音符和歌曲資訊（音高、拍子、調性），不會送出你的錄音。模型名稱找不到時，程式會自動改用其他可用的模型。</p>
+    </section>
+    <section>
+      <h3>🎧 提醒</h3>
+      <label class="check"><input type="checkbox" id="setHpReminder"> 使用節拍器時提醒我戴耳機</label>
+      <label class="check"><input type="checkbox" id="setAutoQuant"> 用電鋼琴或電腦鍵盤錄完音符後，自動對齊拍子（細節在音符編輯器的「🎯 對齊拍子」裡設定）</label>
+    </section>
+    <div class="modal-actions"><button id="setClose" class="primary">完成</button></div>
+  </div>
+</div>
+
+<!-- 節拍器設定 -->
+<div id="metroPanel" class="menu panel" hidden>
+  <div class="panel-title">節拍器</div>
+  <label class="radio"><input type="radio" name="metroMode" value="both"> 🔊👁 聲音＋畫面</label>
+  <label class="radio"><input type="radio" name="metroMode" value="sound"> 🔊 只有聲音</label>
+  <label class="radio"><input type="radio" name="metroMode" value="visual"> 👁 只有畫面（不戴耳機也不會錄到節拍聲）</label>
+  <hr>
+  <label class="check"><input type="checkbox" id="metroPlayback"> 播放時也打拍子</label>
+  <label class="vol">音量 <input type="range" id="metroVol" min="0" max="1" step="0.05"></label>
+  <p class="muted small">錄音時一定會打拍子；播放時預設不打。</p>
+</div>
+
+<!-- 戴耳機提醒 -->
+<div id="hpModal" class="overlay" hidden>
+  <div class="modal small-modal">
+    <h2>🎧 使用節拍器請戴耳機</h2>
+    <p>節拍聲如果從喇叭播出來，會被麥克風一起錄進去，混在你的錄音裡，之後很難去掉。</p>
+    <p>請戴上耳機聽節拍器，錄音裡就只會有乾淨的樂器聲。<br><span class="muted small">不想戴耳機的話，可以把節拍器改成「👁 只有畫面」。</span></p>
+    <label class="check"><input type="checkbox" id="hpNoMore"> 不要再提醒我</label>
+    <div class="modal-actions">
+      <button id="hpVisual">改用只有畫面</button>
+      <button id="hpOk" class="primary">我知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI 作曲助手 -->
+<div id="aiModal" class="overlay" hidden>
+  <div class="modal ai-modal">
+    <div class="ai-head">
+      <h2>✨ AI 作曲助手</h2>
+      <button class="icon close" id="aiClose">✕</button>
+    </div>
+    <div class="ai-tabs">
+      <button data-tab="1" class="on">① 段落與調性</button>
+      <button data-tab="2">② 寫旋律</button>
+      <button data-tab="3">③ 配和弦</button>
+      <button data-tab="4">④ 編曲伴奏</button>
+    </div>
+
+    <div class="ai-pane" data-pane="1">
+      <div class="field"><label>主旋律在哪一軌</label><select id="aiMelTrack"></select></div>
+      <div class="field"><label>調性</label>
+        <select id="aiKeyTonic"></select>
+        <select id="aiKeyMode"><option value="major">大調</option><option value="minor">小調</option></select>
+        <button id="aiKeyDetect">🔍 從旋律自動偵測</button></div>
+      <h3>歌曲段落 <span class="muted small">（從第 1 小節開始依序排）</span></h3>
+      <div id="aiSecList"></div>
+      <div class="ai-row">
+        <span class="muted small">新增：</span>
+        <button data-add="intro">前奏</button><button data-add="verse">主歌</button><button data-add="chorus">副歌</button>
+        <button data-add="bridge">間奏</button><button data-add="outro">尾奏</button>
+      </div>
+      <div class="ai-row">
+        <button id="aiSecSuggest">💡 依照我的旋律建議段落</button>
+        <button id="aiShiftIntro" title="所有錄音、音符、和弦往後挪 4 小節，前面空出來放前奏">⏩ 前面空出 4 小節給前奏</button>
+      </div>
+    </div>
+
+    <div class="ai-pane" data-pane="2" hidden>
+      <p class="muted small">AI 會參考你已經寫好的旋律，幫你寫其他段落。每次給 3 個版本，可以先「放進歌裡試聽」再決定。</p>
+      <div class="field"><label>要寫哪一段</label><select id="aiMelSec"></select></div>
+      <div class="field"><label>想要的感覺</label><input type="text" id="aiMelStyle" placeholder="例如：溫暖、有希望感、副歌要讓人想跟著唱" style="flex:1"></div>
+      <div class="ai-row"><button id="aiMelGo" class="primary">✨ 寫 3 個版本</button></div>
+      <div id="aiMelResults" class="ai-results"></div>
+    </div>
+
+    <div class="ai-pane" data-pane="3" hidden>
+      <p class="muted small">AI 會根據旋律配 3 套不同感覺的和弦。選好後會出現在上方的「和弦」列，點和弦可以自己換。</p>
+      <div class="field"><label>範圍</label><select id="aiChScope"></select></div>
+      <div class="field"><label>想要的感覺</label><input type="text" id="aiChStyle" placeholder="例如：簡單溫暖、像日系動畫、帶一點爵士" style="flex:1"></div>
+      <div class="ai-row">
+        <button id="aiChGo" class="primary">✨ 配 3 套和弦</button>
+        <button id="aiChQuick" title="不用 AI、不用網路，每小節配一個基本和弦">⚡ 快速配（不用 AI）</button>
+      </div>
+      <div id="aiChResults" class="ai-results"></div>
+    </div>
+
+    <div class="ai-pane" data-pane="4" hidden>
+      <p class="muted small">依照和弦和段落，自動產生伴奏音軌。不用 API，可以一直重新產生，每次都會有點不同。副歌會自動比主歌熱鬧。</p>
+      <div class="ai-styles" id="aiStyles"></div>
+      <div class="ai-row" id="aiParts"></div>
+      <div class="field"><label>鼓</label><span class="muted small">少</span><input type="range" id="aiDrum" min="0" max="100" value="50" style="flex:1"><span class="muted small">多</span></div>
+      <div class="field"><label>整體</label><span class="muted small">安靜</span><input type="range" id="aiEnergy" min="0" max="100" value="55" style="flex:1"><span class="muted small">熱鬧</span></div>
+      <div class="ai-row">
+        <button id="aiArrGo" class="primary">🎻 產生伴奏</button>
+        <button id="aiArrPlay">▶ 從頭聽聽看</button>
+      </div>
+      <p id="aiArrNote" class="muted small"></p>
+    </div>
+  </div>
+</div>
+
+<!-- 自動鼓手 -->
+<!-- ✨ 一鍵伴奏／完成整首歌 -->
+<div id="ocModal" class="overlay" hidden>
+  <div class="modal oc-modal">
+    <h2>✨ 用「<span id="ocMel"></span>」當主旋律</h2>
+    <div class="oc-mode"><button id="ocModeAcc" class="on">只配伴奏</button><button id="ocModeSong">完成整首歌</button></div>
+    <p id="ocModeNote" class="muted small"></p>
+    <div class="oc-cap">調性（照你的旋律猜的，點了會彈主和弦給你聽）</div>
+    <div class="oc-keys"><span id="ocKeys"></span><button id="ocKeyPlay" title="彈一下主和弦，聽聽看跟旋律合不合">▶ 試聽主和弦</button></div>
+    <div class="oc-cap">風格</div>
+    <div id="ocStyles" class="oc-styles"></div>
+    <div class="oc-cap">樂器</div>
+    <div id="ocParts" class="oc-parts"></div>
+    <label class="check" id="ocAiWrap"><input type="checkbox" id="ocAi"> 用 Gemini 寫前奏、間奏、尾奏（比較有變化，需要網路）</label>
+    <p class="muted small">不需要 Gemini、不用設段落。產生的都是音符軌，每個音都可以改；再按一次 ✨ 換一個版本，或按 Ctrl+Z 回到原本。</p>
+    <div class="modal-actions"><button id="ocCancel">取消</button><button id="ocGo" class="primary">✨ 產生</button></div>
+  </div>
+</div>
+
+<div id="drModal" class="overlay" hidden>
+  <div class="modal dr-modal" role="dialog" aria-label="自動鼓手">
+    <div class="dr-head">
+      <span class="dr-badge"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF7A90" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="8" ry="3"></ellipse><path d="M4 9v6c0 1.7 3.6 3 8 3s8-1.3 8-3V9"></path><path d="m3 3 6 5M21 3l-6 5"></path></svg></span>
+      <h2>自動鼓手</h2>
+      <span class="muted small">不用先配和弦，選好風格就會跟著你的旋律打</span>
+      <span class="tb-flex"></span>
+      <button class="icon ghost" id="drClose" title="關閉"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    </div>
+    <div class="dr-body">
+      <div class="dr-styles">
+        <span class="dr-cap">風格</span>
+        <div id="drStyles"></div>
+      </div>
+      <div class="dr-mid">
+        <div class="dr-axis"><span>大聲</span><span>拖曳圓點調整感覺</span></div>
+        <div id="drPad"><div id="drDot"></div><span class="dr-soft">輕柔</span></div>
+        <div class="dr-axis"><span>簡單</span><span>複雜</span></div>
+        <div id="drLanes"></div>
+      </div>
+      <div class="dr-side">
+        <label class="dr-field">鼓組<select id="drKit"></select></label>
+        <label class="dr-field">過門 <span class="muted small">（段落結尾的加花）</span><input type="range" id="drFills" min="0" max="100" value="40"></label>
+        <label class="dr-field">搖擺感（Swing）<input type="range" id="drSwing" min="0" max="100" value="0"></label>
+        <label class="dr-field">跟著哪一軌的旋律<select id="drFollowTrack"></select></label>
+        <label class="check"><input type="checkbox" id="drFollowMel" checked> 跟著旋律的節奏（大鼓對重音、換句打鈸、過門放在空檔）</label>
+        <label class="check"><input type="checkbox" id="drFollow" checked> 跟著段落變化</label>
+        <p class="muted small dr-note" id="drNote">副歌自動打得比主歌熱鬧，段落結尾加過門。</p>
+        <span class="tb-flex"></span>
+        <button id="drPreview">▶ 試聽兩小節</button>
+        <button id="drGo" class="dr-go">產生鼓手軌</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 預備拍倒數 -->
+<div id="countdown" hidden></div>
+
+<!-- 轉成音符 -->
+<div id="convertModal" class="overlay" hidden>
+  <div class="modal">
+    <h2>🎵 轉成音符</h2>
+    <p class="muted small">把這一軌的錄音轉成可以編輯的音符，放在新的一軌。原本的錄音不會被改動。</p>
+    <p id="cvEngine" class="small"></p>
+    <div class="field"><label>錄的是</label>
+      <select id="cvKind">
+        <option value="violin">小提琴</option>
+        <option value="voice">人聲／哼唱</option>
+        <option value="other">其他單音樂器（長笛、吉他單音…）</option>
+        <option value="poly">鋼琴、吉他和弦（可以同時好幾個音）</option>
+      </select></div>
+    <div class="field"><label>靈敏度</label>
+      <span class="muted small">乾淨</span><input type="range" id="cvSens" min="0" max="100" value="50" style="flex:1"><span class="muted small">細緻</span>
+      <span id="cvSensVal" class="small" style="min-width:32px">平均</span></div>
+    <p class="muted small" style="margin-top:-4px">碎音太多 → 往「乾淨」調；漏掉音 → 往「細緻」調。不滿意可以重轉。</p>
+    <div class="field"><label>範圍</label>
+      <label class="radio"><input type="radio" name="cvRange" id="cvRangeAll" checked> 整軌</label>
+      <label class="radio"><input type="radio" name="cvRange" id="cvRangeSel"> 只轉選取的那一段</label></div>
+    <div class="field" id="cvUpdateRow" hidden><label></label>
+      <label class="check"><input type="checkbox" id="cvUpdate" checked> 更新已經轉好的「<span id="cvUpdateName"></span>」（只取代這段時間的音符）</label></div>
+    <div class="field"><label>對齊拍子</label>
+      <select id="cvQuant">
+        <option value="0">不對齊（保留原本的節奏感）</option>
+        <option value="auto" selected>自動（直拍＋三連音混合，建議）</option>
+        <option value="0.5">1/2 拍</option>
+        <option value="0.25">1/4 拍</option>
+        <option value="1/3">1/3 拍（八分三連音）</option>
+      </select></div>
+    <div class="field"><label>用哪個音色播放</label><select id="cvInst"></select></div>
+    <p class="muted small">選「只轉選取的那一段」前，先在音軌上點一下那段錄音（可以先用 ✂ 切出來）。</p>
+    <div class="modal-actions">
+      <button id="cvCancel">取消</button>
+      <button id="cvGo" class="primary">開始轉換</button>
+    </div>
+  </div>
+</div>
+
+<!-- 一般對話框 -->
+<div id="dialog" class="overlay" hidden>
+  <div class="modal small-modal">
+    <p id="dlgText"></p>
+    <input id="dlgInput" hidden>
+    <div class="modal-actions">
+      <button id="dlgCancel">取消</button>
+      <button id="dlgAlt" class="danger-btn" hidden></button>
+      <button id="dlgOk" class="primary">確定</button>
+    </div>
+  </div>
+</div>
+
+<div id="menu" class="menu" hidden></div>
+<!-- 每一軌的聲音 -->
+<div id="fxPanel" class="float-panel fx-panel" hidden></div>
+<!-- 最後修飾 -->
+<div id="masterPanel" class="float-panel master-panel" hidden></div>
+<!-- 自動變化工具列 -->
+<div id="autoBar" hidden>
+  <span id="autoTitle"></span>
+  <span class="muted small">在音軌上點一下加一個點，拖曳點可以移動，在點上按右鍵刪除</span>
+  <span class="tb-flex"></span>
+  <button id="autoClear">清除這條線</button>
+  <button id="autoDone" class="primary">完成</button>
+</div>
+<!-- 電腦鍵盤彈琴 -->
+<div id="typingPanel" hidden>
+  <div class="typing-head" id="typingHead" title="按住這裡可以拖曳移動">
+    <strong id="typingTitle">電腦鍵盤彈琴</strong>
+    <span class="muted small">會錄到：</span><select id="typingTrackSel" title="要錄到哪一條音符軌"></select>
+    <span class="seg" title="琴鍵要顯示多長"><button id="typingShort" class="on" title="電腦鍵盤彈得到的兩個半八度">短鋼琴</button><button id="typingLong" title="五個八度（C2～C7，61 鍵），彈得到的那一段有亮底色；其他琴鍵用滑鼠點">長鋼琴</button></span>
+    <span class="tb-flex"></span>
+    <button id="typingClose" class="icon ghost" title="關閉（Esc）">✕</button>
+  </div>
+  <div id="typingKeys"></div>
+  <div class="muted small typing-help"><b>下排</b> Z X C V B N M , . / 是低音白鍵（黑鍵 S D G H J L ;），<b>上排</b> Q W E R T Y U I O P [ ] 高一個八度（黑鍵 2 3 5 6 7 9 0 =）。
+  <b>← →</b> 降／升八度（最低的 Do 目前是 <span id="typingOct">C3</span>），<b>↑ ↓</b> 大聲／小聲。滑鼠也可以直接點琴鍵。按上方的錄音鍵（或 Enter）就會錄到上面選的音符軌（R 鍵現在是琴鍵）。<br>如果按了沒聲音，請先把輸入法切成英文。</div>
+</div>
+
+<div id="toasts"></div>
+<div id="busy" class="overlay" hidden><div class="spinner"></div><p id="busyText"></p></div>
+
+<script src="/static/js/ios-shim.js?v=2.6"></script>
+<script type="module" src="/static/js/main.js?v=2.6"></script>
+</body>
+</html>

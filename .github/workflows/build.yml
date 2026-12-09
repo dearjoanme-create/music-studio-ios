@@ -1,0 +1,129 @@
+name: 編譯與自動測試
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ipad:
+        description: "改在 iPad 上測試（同時開兩台模擬器太慢，所以一次只測一種）"
+        type: boolean
+        default: false
+      duo:
+        description: "改在 iPhone Duo 上測試（Xcode 27 測試機）"
+        type: boolean
+        default: false
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ${{ inputs.duo && 'xcode-27' || 'macos-26' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 顯示 Xcode 版本
+        run: xcodebuild -version
+
+      - name: 安裝 XcodeGen 並產生專案
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: 選擇模擬器（iPhone、iPad 各一台）
+        if: ${{ !inputs.duo }}
+        run: |
+          pick() { xcrun simctl list devices available -j | jq -r --arg k "$1" '[.devices[] | .[] | select(.name | startswith($k))][0].udid'; }
+          echo "IPHONE=$(pick iPhone)" >> "$GITHUB_ENV"
+          echo "IPAD=$(pick iPad)" >> "$GITHUB_ENV"
+
+      - name: 準備 iPhone Duo 模擬器
+        if: ${{ inputs.duo }}
+        run: |
+          echo "== 裝置類型 =="; xcrun simctl list devicetypes | grep -iE "duo|fold" || true
+          echo "== 執行環境 =="; xcrun simctl list runtimes
+          echo "== simctl 和折疊有關的指令 =="; xcrun simctl help 2>&1 | grep -iE "fold|pose|posture|hinge|display" || true
+          echo "== simctl ui / io 說明 =="; xcrun simctl help ui 2>&1 | head -60; xcrun simctl help io 2>&1 | grep -iE "fold|pose|posture|display|screen" || true
+          xcrun simctl list devicetypes -j | jq '.devicetypes[] | select(.name | test("Duo"))' || true
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[] | .[] | select(.name | test("Duo"))][0].udid // empty')
+          if [ -z "$UDID" ]; then
+            TYPE=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[] | select(.name | test("Duo"))][0].identifier // empty')
+            RT=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last | .identifier')
+            [ -n "$TYPE" ] || { echo "::error::這台測試機沒有 iPhone Duo 模擬器"; exit 1; }
+            UDID=$(xcrun simctl create "iPhone Duo" "$TYPE" "$RT")
+          fi
+          echo "Duo 模擬器：$UDID"
+          echo "IPHONE=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b || true
+          echo "== 螢幕列表 =="; xcrun simctl io "$UDID" enumerate 2>&1 | grep -E "UUID|Class:|Display class|Default width|Default height|Power state|name|Name" || true
+          echo "== screenConfig 說明 =="; xcrun simctl help io 2>&1 | sed -n '/screenConfig/,/Examples\|Save a screenshot/p' | head -60 || true
+
+      - name: 編譯並執行自動操作測試
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project MusicStudio.xcodeproj \
+            -scheme MusicStudio \
+            -destination "platform=iOS Simulator,id=${{ inputs.ipad && '$IPAD' || '$IPHONE' }}" \
+            -resultBundlePath result.xcresult \
+            -parallel-testing-enabled NO \
+            2>&1 | tee build.log | grep -E "error:|warning: .*MusicStudio|Test Case|TEST (SUCCEEDED|FAILED)|BUILD (SUCCEEDED|FAILED)|XCTAssert" || true
+          if grep -q "TEST SUCCEEDED" build.log; then echo "TEST_OK=1" >> "$GITHUB_ENV"; else echo "TEST_OK=0" >> "$GITHUB_ENV"; fi
+
+      - name: 取出測試截圖
+        if: always()
+        run: |
+          mkdir -p shots raw
+          [ -d result.xcresult ] || exit 0
+          xcrun xcresulttool export attachments --path result.xcresult --output-path raw || true
+          python3 - <<'PY'
+          import json, os, shutil, re
+          src = "raw"
+          man = os.path.join(src, "manifest.json")
+          if not os.path.exists(man):
+              raise SystemExit(0)
+          data = json.load(open(man))
+          found = []
+          def walk(o, dev=""):
+              if isinstance(o, dict):
+                  dev = o.get("deviceName", dev) or dev
+                  if "exportedFileName" in o:
+                      found.append((dev, o.get("suggestedHumanReadableName") or o["exportedFileName"], o["exportedFileName"]))
+                  for v in o.values(): walk(v, dev)
+              elif isinstance(o, list):
+                  for v in o: walk(v, dev)
+          walk(data)
+          for dev, name, fn in found:
+              name = re.sub(r"_\d+_[0-9A-Fa-f-]{36}", "", name)
+              kind = "Duo" if "Duo" in dev else ("iPad" if "iPad" in dev else "iPhone")
+              p = os.path.join(src, fn)
+              if os.path.exists(p):
+                  shutil.copy(p, os.path.join("shots", f"{kind}-{name}"))
+          print("\n".join(sorted(os.listdir("shots"))))
+          PY
+
+      - name: 截圖存到 screenshots 分支
+        if: always()
+        run: |
+          [ -d shots ] || exit 0
+          for f in shots/*.png; do [ -e "$f" ] && sips -Z 1100 "$f" >/dev/null; done
+          cp build.log shots/ 2>/dev/null || true
+          cd shots
+          git init -q -b shots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "screenshots ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:${{ inputs.duo && 'screenshots-duo' || 'screenshots' }}
+
+      - name: 測試結果
+        run: |
+          if [ "$TEST_OK" != "1" ]; then echo "::error::自動測試沒有通過，詳見 build.log"; exit 1; fi
+          echo "全部通過"
