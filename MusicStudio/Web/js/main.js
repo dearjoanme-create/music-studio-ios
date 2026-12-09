@@ -1171,7 +1171,7 @@ function drawLane(t, c) {
       }
     } else if (!rec) {
       g.fillStyle = cssVar('--muted'); g.font = '12px Inter, "Noto Sans TC", system-ui';
-      g.fillText(t.source === 'usb' ? '按左邊的紅點準備錄音，再按上方的錄音鍵，彈電鋼琴就會錄進來' : '點兩下這裡（或按 E、左邊的 🎹）打開音符編輯器', X(0) + 12, h / 2 + 4);
+      g.fillText(t.source === 'usb' ? '按左邊的紅點準備錄音，再按上方的錄音鍵，彈電鋼琴就會錄進來' : (IS_IOS ? '點兩下這裡（或左邊的 🎹）打開音符編輯器' : '點兩下這裡（或按 E、左邊的 🎹）打開音符編輯器'), X(0) + 12, h / 2 + 4);
     }
   }
   if (t.type === 'audio' && !t.clips?.length && !rec) {
@@ -1761,6 +1761,8 @@ function setupTouch() {
   // 框選模式（觸控沒有 Shift 鍵）
   $('edBox').onclick = () => { roll.boxMode = !roll.boxMode; $('edBox').classList.toggle('on', roll.boxMode); };
   if (IS_IOS) {
+    const sh = document.getElementById('scrollHint');
+    if (sh) sh.textContent = '畫面左右移動：一根手指拖曳空白處；兩根手指捏合可以縮放；長按音符或片段可以叫出選單。播放時畫面會自動跟著播放線。';
     $('btnBt').onclick = () => window.studioNative.pairBluetooth();
     $('btnTypingLabel').textContent = '觸控鋼琴';
     $('typingTitle').textContent = '觸控鋼琴';
