@@ -21,6 +21,8 @@ final class SmokeTests: XCTestCase {
 
         // 示範：建立旋律、一鍵伴奏、打開音符編輯器，接著 App 自己檢查「有沒有真的出聲」和「按錄音會不會開始跑」
         let check = web.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '自我檢查'")).firstMatch
+        // 模擬器第一次開機很慢，偶爾第一下沒點到：「開始」還在的話再點一次
+        if !check.waitForExistence(timeout: 20), start.exists, start.isHittable { start.tap() }
         XCTAssertTrue(check.waitForExistence(timeout: 90), "沒有跑完自我檢查")
         let result = check.label
         print("SELFCHECK: \(result)")
