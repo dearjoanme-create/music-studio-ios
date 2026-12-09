@@ -16,7 +16,7 @@ on:
 
 jobs:
   upload:
-    runs-on: macos-26
+    runs-on: xcode-27   # Xcode 27 測試機（Apple 規定 2027 年 4 月起要用 iOS 27 SDK）
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
