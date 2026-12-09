@@ -30,12 +30,11 @@ targets:
         INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleLightContent
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: 用來連接藍牙鋼琴或藍牙 MIDI 鍵盤，把你彈的音錄進音軌。
         INFOPLIST_KEY_NSMicrophoneUsageDescription: 用來錄你的樂器和哼唱，錄音只存在你的裝置裡。
-        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: "0.1"
         CURRENT_PROJECT_VERSION: "1"
-        TARGETED_DEVICE_FAMILY: "1,2"
+        TARGETED_DEVICE_FAMILY: "2"   # 只支援 iPad（iPhone 版面還不合適，之後再做）
         SWIFT_VERSION: "5.0"
     info:
       path: MusicStudio/Info.plist

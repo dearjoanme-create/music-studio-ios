@@ -3,16 +3,7 @@ name: 編譯與自動測試
 on:
   push:
     branches: [main]
-  workflow_dispatch:
-    inputs:
-      ipad:
-        description: "改在 iPad 上測試（同時開兩台模擬器太慢，所以一次只測一種）"
-        type: boolean
-        default: false
-      duo:
-        description: "改在 iPhone Duo 上測試（Xcode 27 測試機）"
-        type: boolean
-        default: false
+  workflow_dispatch:   # 目前只支援 iPad（iPhone 版之後再做），所以只在 iPad 模擬器上測
 
 concurrency:
   group: build-${{ github.ref }}
@@ -23,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ${{ inputs.duo && 'xcode-27' || 'macos-26' }}
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -40,34 +31,10 @@ jobs:
           brew install xcodegen
           xcodegen generate
 
-      - name: 選擇模擬器（iPhone、iPad 各一台）
-        if: ${{ !inputs.duo }}
+      - name: 選擇 iPad 模擬器
         run: |
           pick() { xcrun simctl list devices available -j | jq -r --arg k "$1" '[.devices[] | .[] | select(.name | startswith($k))][0].udid'; }
-          echo "IPHONE=$(pick iPhone)" >> "$GITHUB_ENV"
           echo "IPAD=$(pick iPad)" >> "$GITHUB_ENV"
-
-      - name: 準備 iPhone Duo 模擬器
-        if: ${{ inputs.duo }}
-        run: |
-          echo "== 裝置類型 =="; xcrun simctl list devicetypes | grep -iE "duo|fold" || true
-          echo "== 執行環境 =="; xcrun simctl list runtimes
-          echo "== simctl 和折疊有關的指令 =="; xcrun simctl help 2>&1 | grep -iE "fold|pose|posture|hinge|display" || true
-          echo "== simctl ui / io 說明 =="; xcrun simctl help ui 2>&1 | head -60; xcrun simctl help io 2>&1 | grep -iE "fold|pose|posture|display|screen" || true
-          xcrun simctl list devicetypes -j | jq '.devicetypes[] | select(.name | test("Duo"))' || true
-          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[] | .[] | select(.name | test("Duo"))][0].udid // empty')
-          if [ -z "$UDID" ]; then
-            TYPE=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[] | select(.name | test("Duo"))][0].identifier // empty')
-            RT=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.platform == "iOS" and .isAvailable)] | last | .identifier')
-            [ -n "$TYPE" ] || { echo "::error::這台測試機沒有 iPhone Duo 模擬器"; exit 1; }
-            UDID=$(xcrun simctl create "iPhone Duo" "$TYPE" "$RT")
-          fi
-          echo "Duo 模擬器：$UDID"
-          echo "IPHONE=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl boot "$UDID" || true
-          xcrun simctl bootstatus "$UDID" -b || true
-          echo "== 螢幕列表 =="; xcrun simctl io "$UDID" enumerate 2>&1 | grep -E "UUID|Class:|Display class|Default width|Default height|Power state|name|Name" || true
-          echo "== screenConfig 說明 =="; xcrun simctl help io 2>&1 | sed -n '/screenConfig/,/Examples\|Save a screenshot/p' | head -60 || true
 
       - name: 編譯並執行自動操作測試
         run: |
@@ -75,7 +42,7 @@ jobs:
           xcodebuild test \
             -project MusicStudio.xcodeproj \
             -scheme MusicStudio \
-            -destination "platform=iOS Simulator,id=${{ inputs.ipad && '$IPAD' || '$IPHONE' }}" \
+            -destination "platform=iOS Simulator,id=$IPAD" \
             -resultBundlePath result.xcresult \
             -parallel-testing-enabled NO \
             -retry-tests-on-failure -test-iterations 2 \
@@ -126,7 +93,7 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
           git commit -q -m "screenshots ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:${{ inputs.duo && 'screenshots-duo' || 'screenshots' }}
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:screenshots
 
       - name: 測試結果
         run: |
