@@ -249,7 +249,7 @@ export class Engine {
     try {
       if (this.ctx.audioWorklet) {
         await Promise.race([
-          this.ctx.audioWorklet.addModule('/static/js/recorder-worklet.js?v=2.6.1'),
+          this.ctx.audioWorklet.addModule('/static/js/recorder-worklet.js?v=2.6.2'),
           new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000)),
         ]);
         this.workletOk = true;

@@ -1,12 +1,12 @@
-import { Engine, INSTRUMENTS, INST_BY_NAME, computePeaks, encodeWav, isDrumKit } from './engine.js?v=2.6.1';
-import { generateDrums, previewLanes, DRUM_STYLES, DRUM_KITS, melodyBars } from './drummer.js?v=2.6.1';
-import { PianoRoll } from './pianoroll.js?v=2.6.1';
-import { quantizeNotes, parseGrid, GRID_OPTIONS } from './quantize.js?v=2.6.1';
-import { rankKeys, harmonize, arrangeV2, chordFit, suggestChords, keyLabel } from './arranger.js?v=2.6.1';
-import { touchSurface, touchPan, enableLongPress } from './touch.js?v=2.6.1';
+import { Engine, INSTRUMENTS, INST_BY_NAME, computePeaks, encodeWav, isDrumKit } from './engine.js?v=2.6.2';
+import { generateDrums, previewLanes, DRUM_STYLES, DRUM_KITS, melodyBars } from './drummer.js?v=2.6.2';
+import { PianoRoll } from './pianoroll.js?v=2.6.2';
+import { quantizeNotes, parseGrid, GRID_OPTIONS } from './quantize.js?v=2.6.2';
+import { rankKeys, harmonize, arrangeV2, chordFit, suggestChords, keyLabel } from './arranger.js?v=2.6.2';
+import { touchSurface, touchPan, enableLongPress } from './touch.js?v=2.6.2';
 const IS_IOS = !!window.STUDIO_IOS;
-import { FX_DEFAULT, TRACK_PRESETS, MASTER_MODES, suggestPreset, createReverb, buildTrackChain, buildMaster, clipFadeNode, scheduleAuto, autoValueAt, arpeggiate, ARP_MODES, ARP_RATES } from './mix.js?v=2.6.1';
-import { parseChord, voiceChord, detectKey, keyName, keySymbol, diatonicChords, quickHarmonize, arrange, STYLES, PART_LABEL, NOTE_NAMES } from './music.js?v=2.6.1';
+import { FX_DEFAULT, TRACK_PRESETS, MASTER_MODES, suggestPreset, createReverb, buildTrackChain, buildMaster, clipFadeNode, scheduleAuto, autoValueAt, arpeggiate, ARP_MODES, ARP_RATES } from './mix.js?v=2.6.2';
+import { parseChord, voiceChord, detectKey, keyName, keySymbol, diatonicChords, quickHarmonize, arrange, STYLES, PART_LABEL, NOTE_NAMES } from './music.js?v=2.6.2';
 
 const $ = (id) => document.getElementById(id);
 const engine = new Engine();
@@ -4034,6 +4034,16 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('resize', () => { if (S.editorId) roll.resize(); });
 
 // ------------------------------------------------------------ 啟動
+// 「開始」按鈕一開始就能按：還在準備（第一次開啟要建立歌曲）的話，等準備好再進去
+let bootReady; const bootDone = new Promise(r => { bootReady = r; });
+$('btnStart').onclick = async () => {
+  $('btnStart').disabled = true;
+  try { await engine.init(); } catch (e) { toast('音訊初始化失敗：' + e.message, 'err', 10000); }
+  const pid = await bootDone;
+  $('startOverlay').hidden = true;
+  await openProject(pid);
+  if (location.hash === '#demo') runDemo().catch(e => showSelfCheck('自我檢查失敗：' + e.message));
+};
 async function boot() {
   S.settings = await api('/api/settings');
   await refreshProjects();
@@ -4048,12 +4058,6 @@ async function boot() {
   fillMidiDevices().catch(() => {});
   api('/api/engine').then(r => { S.neural = r.neural; }).catch(() => {});
   setupTouch();
-  $('btnStart').onclick = async () => {
-    $('btnStart').disabled = true;
-    try { await engine.init(); } catch (e) { toast('音訊初始化失敗：' + e.message, 'err', 10000); }
-    $('startOverlay').hidden = true;
-    await openProject(pid);
-    if (location.hash === '#demo') runDemo().catch(e => console.error(e));
-  };
+  bootReady(pid);
 }
 boot().catch(e => toast('啟動失敗：' + e.message + '（請確認後端有在執行）', 'err', 15000));
