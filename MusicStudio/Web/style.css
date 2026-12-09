@@ -497,7 +497,7 @@ body.ios .touch-only { display: inline-flex; }
 body.ios, body.ios * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 body.ios input, body.ios textarea, body.ios [contenteditable] { -webkit-user-select: text; user-select: text; }
 body.ios { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); overscroll-behavior: none; }
-body.ios #main { padding-bottom: env(safe-area-inset-bottom); }
+body.ios #main { padding-bottom: max(var(--dock-h, 0px), env(safe-area-inset-bottom)); }
 /* 手指比滑鼠粗：按鈕放大一點 */
 @media (pointer: coarse) {
   button, select { min-height: 38px; }
@@ -537,3 +537,29 @@ body.ios #main { padding-bottom: env(safe-area-inset-bottom); }
   #toasts > * { max-width: 100%; font-size: 13px; padding: 8px 12px; }
   .scroll-hint, #arrangeHint { display: none; }
 }
+#selfCheck { position: fixed; top: calc(env(safe-area-inset-top) + 4px); left: 50%; transform: translateX(-50%); z-index: 99; background: #111; color: #9fe39f; border: 1px solid #3a6; border-radius: 8px; padding: 4px 10px; font-size: 12px; pointer-events: none; }
+
+/* iPad／iPhone：觸控鋼琴固定在畫面最下面、左右貼齊螢幕，琴鍵撐滿整個寬度 */
+body.ios #typingPanel { left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: auto; min-width: 0; max-width: none;
+  border: none; border-top: 1px solid rgba(242,179,91,0.35); border-radius: 0; box-shadow: 0 -10px 28px rgba(0,0,0,0.45);
+  padding: 6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left)); overflow: hidden; z-index: 45; }
+body.ios #typingPanel.long { overflow: hidden; }
+body.ios .typing-head { cursor: default; margin-bottom: 6px; gap: 8px; flex-wrap: nowrap; min-width: 0; }
+body.ios .typing-head select { min-width: 0; max-width: 46vw; }
+body.ios .typing-head #typingClose { margin-left: auto; }
+body.ios #typingKeys { height: clamp(130px, 24vh, 220px); margin-top: 0; }
+body.ios .tk2 { height: 100%; padding-bottom: 8px; border-radius: 0 0 7px 7px; }
+body.ios .tk2.blk { height: 61%; border-radius: 0 0 5px 5px; }
+body.ios .tk2 span { font-size: 11px; }
+body.ios .tk2.c span { font-size: 12px; }
+body.ios .typing-tip { margin-top: 6px; }
+body.ios .typing-tip[hidden] { display: none; }
+body.ios.docked .scroll-hint { display: none; }
+@media (max-width: 760px) {
+  body.ios #editor:not([hidden]) { bottom: var(--dock-h, 0px); }
+  body.ios.docked #editor:not([hidden]) { padding-bottom: 0; }
+  body.ios #typingKeys { height: clamp(110px, 20vh, 170px); }
+  body.ios .typing-head strong, body.ios .typing-head .muted { display: none; }
+}
+body.ios .tk2.c:not(.blk) { box-shadow: inset 0 -4px 0 rgba(176,122,42,0.55); }
+body.ios.docked #toasts { bottom: calc(var(--dock-h, 0px) + 10px); top: auto; }

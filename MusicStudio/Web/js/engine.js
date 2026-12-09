@@ -228,7 +228,48 @@ export class Engine {
     this.metroGain = this.ctx.createGain();
     this.metroGain.gain.value = 0.6;
     this.metroGain.connect(this.ctx.destination);
-    await this.ctx.audioWorklet.addModule('/static/js/recorder-worklet.js?v=2.6.1');
+    // 錄音用的音訊模組：只有「麥克風錄音」需要。iPad／iPhone App 裡的網頁不算「安全網頁」，
+    // 系統不提供這個模組；載入失敗也不能影響聲音和音符錄音，所以失敗就跳過。
+    this.workletOk = false;
+    try {
+      if (this.ctx.audioWorklet) {
+        await Promise.race([
+          this.ctx.audioWorklet.addModule('/static/js/recorder-worklet.js?v=2.6.1'),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000)),
+        ]);
+        this.workletOk = true;
+      }
+    } catch (e) { console.warn('recorder worklet unavailable', e); }
+  }
+  // 確保聲音在跑：iOS 會把聲音暫停（suspended／interrupted），resume() 有時候永遠不回應，
+  // 所以最多等一下就繼續，不要讓播放、錄音卡住。
+  async ensureRunning(ms = 800) {
+    if (!this.ctx) await this.init();
+    if (this.ctx.state === 'running') return true;
+    try { await Promise.race([this.ctx.resume(), new Promise(r => setTimeout(r, ms))]); } catch {}
+    return this.ctx.state === 'running';
+  }
+  // 在手指碰到畫面的當下（使用者手勢）叫醒聲音：iOS 只在這個時候允許開始出聲
+  unlock() {
+    const ctx = this.ctx;
+    if (!ctx || ctx.state === 'running' || ctx.state === 'closed') return;
+    try { ctx.resume(); } catch {}
+    try { const b = ctx.createBuffer(1, 1, ctx.sampleRate); const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); } catch {}
+  }
+  // 自我檢查：真的播一個音，量量看有沒有聲音訊號出來（不靠喇叭）
+  async selfTest() {
+    const ok = await this.ensureRunning(1500);
+    const ctx = this.ctx;
+    const an = ctx.createAnalyser(); an.fftSize = 2048;
+    const mute = ctx.createGain(); mute.gain.value = 0;
+    an.connect(mute); mute.connect(ctx.destination);
+    const s = this.sampler('acoustic_grand_piano');
+    s.play(69, ctx.currentTime + 0.02, 0.6, 110, an);
+    await new Promise(r => setTimeout(r, 350));
+    const d = new Float32Array(an.fftSize); an.getFloatTimeDomainData(d);
+    let m = 0; for (const v of d) m = Math.max(m, Math.abs(v));
+    try { an.disconnect(); mute.disconnect(); } catch {}
+    return { state: ctx.state, running: ok, level: m, sampleRate: ctx.sampleRate, worklet: this.workletOk };
   }
   sampler(name) {
     if (isDrumKit(name)) { if (!this.samplers.has(name)) this.samplers.set(name, new DrumKit(this, name)); return this.samplers.get(name); }
@@ -253,6 +294,7 @@ export class Engine {
 
   // ---------- 錄音輸入（關掉瀏覽器為視訊通話做的降噪、回音消除、自動音量）
   async openInput(deviceId) {
+    if (!this.workletOk || !navigator.mediaDevices?.getUserMedia) throw new Error('這個版本還不能用麥克風錄音（下一版加入）');
     const audio = {
       echoCancellation: false, noiseSuppression: false, autoGainControl: false,
       channelCount: { ideal: 1 },

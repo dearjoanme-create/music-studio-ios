@@ -18,15 +18,29 @@ final class SmokeTests: XCTestCase {
         let start = web.buttons["開始"]
         XCTAssertTrue(start.waitForExistence(timeout: 20), "沒有出現「開始」按鈕")
         start.tap()
-        sleep(8)   // 示範：建立旋律、一鍵伴奏、打開音符編輯器
+
+        // 示範：建立旋律、一鍵伴奏、打開音符編輯器，接著 App 自己檢查「有沒有真的出聲」和「按錄音會不會開始跑」
+        let check = web.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '自我檢查'")).firstMatch
+        XCTAssertTrue(check.waitForExistence(timeout: 40), "沒有跑完自我檢查")
+        let result = check.label
+        print("SELFCHECK: \(result)")
         shot(app, "02-示範歌曲-音符編輯器")
+        XCTAssertTrue(result.contains("聲音OK"), "沒有聲音：\(result)")
+        XCTAssertTrue(result.contains("錄音OK"), "按錄音沒有開始：\(result)")
 
         let close = web.buttons["✕"].firstMatch
         if close.exists { close.tap(); sleep(2) }
         shot(app, "03-音軌")
 
         let piano = web.buttons.matching(NSPredicate(format: "label CONTAINS '觸控鋼琴'")).firstMatch
-        if piano.waitForExistence(timeout: 5) { piano.tap(); sleep(2); shot(app, "04-觸控鋼琴") }
+        if piano.waitForExistence(timeout: 5) {
+            piano.tap(); sleep(2); shot(app, "04-觸控鋼琴")
+            // 鋼琴打開時，再檢查一次真的有聲音（手指按琴鍵）
+            let c4 = web.staticTexts["Do4"].firstMatch
+            if c4.exists { c4.tap(); sleep(1) }
+            let close = web.buttons["✕"].firstMatch
+            if close.exists { close.tap(); sleep(1) }
+        }
 
         let magic = web.buttons["✨"].firstMatch
         if magic.waitForExistence(timeout: 5) { magic.tap(); sleep(2); shot(app, "05-一鍵伴奏視窗") }

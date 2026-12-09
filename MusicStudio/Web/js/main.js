@@ -10,6 +10,16 @@ import { parseChord, voiceChord, detectKey, keyName, keySymbol, diatonicChords, 
 
 const $ = (id) => document.getElementById(id);
 const engine = new Engine();
+// 叫醒聲音；叫不醒（iOS 把聲音暫停了）就提示點一下畫面
+let wakeWarned = 0;
+async function wakeAudio() {
+  const ok = await engine.ensureRunning();
+  if (!ok && Date.now() - wakeWarned > 8000) { wakeWarned = Date.now(); toast('聲音被系統暫停了，請再點一下畫面或琴鍵就會恢復。', 'err', 6000); }
+  return ok;
+}
+// 手指一碰到畫面（或按鍵）就順便叫醒聲音：iOS 只在使用者手勢的當下允許開始出聲
+for (const ev of ['pointerdown', 'touchend', 'keydown']) document.addEventListener(ev, () => engine.unlock(), { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) engine.unlock(); });
 const S = {
   projects: [], pid: null, proj: null, settings: {},
   pxSec: 60, playhead: 0,
@@ -1343,7 +1353,7 @@ async function startTransport(from, countIn = 0, { isRec = false, soloId = null,
   await engine.init();
   if (loop) { from = loop.a; countIn = 0; }
   roll.followHold = false;
-  if (engine.ctx.state !== 'running') await engine.ctx.resume();
+  await wakeAudio();
   const ctx = engine.ctx;
   engine.metroGain.gain.value = S.settings.metro_volume ?? 0.6;
   S.playSoloId = soloId;
@@ -1748,6 +1758,31 @@ async function runDemo() {
   $('ocGo').click();
   await new Promise(r => setTimeout(r, 600));
   openEditor(t.id);
+  if (location.hash === '#demo') selfCheck(t).catch(e => showSelfCheck('自我檢查失敗：' + e.message));
+}
+// 自動測試用：確認「真的有聲音」和「按錄音會開始跑」，結果顯示在畫面上方（雲端測試會讀這行字）
+function showSelfCheck(msg) {
+  let el = document.getElementById('selfCheck');
+  if (!el) { el = document.createElement('div'); el.id = 'selfCheck'; document.body.appendChild(el); }
+  el.textContent = msg;
+  console.log(msg);
+}
+async function selfCheck(t) {
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const res = [];
+  const a = await engine.selfTest();
+  res.push(a.level > 0.01 ? '聲音OK' : `聲音沒出來(${a.state},${a.level.toFixed(4)})`);
+  // 錄音：按下錄音鍵後，播放線要開始跑
+  S.armedId = t.id; renderTracks(); layout();
+  const p0 = S.playhead;
+  const go = startRecording();
+  await Promise.race([go, sleep(3000)]);
+  await sleep(1500);
+  const ok = !!S.recording && S.playing && Math.abs(S.playhead - p0) > 0.2;
+  res.push(ok ? '錄音OK' : `錄音沒開始(rec=${!!S.recording},play=${S.playing},${p0.toFixed(2)}→${S.playhead.toFixed(2)})`);
+  if (S.recording) await stopRecording(); else if (S.playing) stopTransport();
+  disarm(); renderTracks(); layout();
+  showSelfCheck('自我檢查：' + res.join('／'));
 }
 // ------------------------------------------------------------ 觸控（iPad／iPhone）
 function setupTouch() {
@@ -1771,7 +1806,7 @@ function setupTouch() {
     const help = document.querySelector('.typing-help');
     help.style.display = 'none';
     const tip = document.createElement('div');
-    tip.className = 'muted small';
+    tip.className = 'muted small typing-tip'; tip.id = 'typingTouchTip';
     tip.innerHTML = '用手指直接按琴鍵，可以多指按和弦；目前最低的 Do 是 <b id="typingOctTouch"></b>。按上方的錄音鍵就會錄到選的音符軌；接了 USB 或藍牙鋼琴的話，直接彈琴也會錄進去。';
     help.after(tip);
     new MutationObserver(() => { $('typingOctTouch').textContent = $('typingOct').textContent; }).observe($('typingOct'), { childList: true, characterData: true, subtree: true });
@@ -3049,7 +3084,7 @@ $('ocModeAcc').onclick = () => { OC.mode = 'acc'; renderOneClick(); };
 // 試聽：主和弦，接著彈旋律的前幾個音，聽聽看合不合
 async function playKeyChord(k) {
   await engine.init();
-  if (engine.ctx.state !== 'running') await engine.ctx.resume();
+  await wakeAudio();
   const sp = engine.sampler('acoustic_grand_piano');
   await sp.ready;
   const now = engine.ctx.currentTime + 0.05;
@@ -3403,7 +3438,7 @@ function restartDrPreview() { if (DRM.prev) { stopDrPreview(); playDrPreview(); 
 async function playDrPreview() {
   if (S.playing) stopAll();
   await engine.init();
-  if (engine.ctx.state !== 'running') await engine.ctx.resume();
+  await wakeAudio();
   const ctx = engine.ctx, kit = engine.sampler(DRM.kit);
   const gain = ctx.createGain(); gain.gain.value = 0.85; gain.connect(engine.master);
   const prev = { sources: [], gain, timer: 0 };
@@ -3795,22 +3830,31 @@ function renderTyping() {
   for (const [code, off] of Object.entries(TYPE_MAP)) (byOff[off] ||= []).push(code);
   const isBlack = (p) => [1, 3, 6, 8, 10].includes(p % 12);
   const names = ['Do', '', 'Re', '', 'Mi', 'Fa', '', 'Sol', '', 'La', '', 'Si'];
-  const W = long ? 24 : 40, BW = long ? 15 : 26;
+  // iPad／iPhone：鋼琴固定在畫面最下面、左右貼齊，琴鍵平均撐滿整個寬度；不顯示電腦鍵盤的字母
+  const dock = IS_IOS;
+  let W = long ? 24 : 40, BW = long ? 15 : 26;
+  if (dock) {
+    let whites = 0; for (let p = lo; p <= hi; p++) if (!isBlack(p)) whites++;
+    const cs = getComputedStyle($('typingPanel'));
+    const avail = $('typingPanel').clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    W = Math.max(8, Math.min(96, avail / whites));
+    BW = W * 0.62;
+  }
   let wi = 0, html = '';
   for (let p = lo; p <= hi; p++) {
     const off = p - base, zone = off >= 0 && off <= 31;
-    const label = zone ? (byOff[off] || []).map(codeLabel).join('<br>') : '';
-    const cls = `${zone ? 'zone' : 'out'} ${label ? '' : 'nokey'}`;
+    const label = (zone && !dock) ? (byOff[off] || []).map(codeLabel).join('<br>') : '';
+    const cls = dock ? '' : `${zone ? 'zone' : 'out'} ${label ? '' : 'nokey'}`;
     if (!isBlack(p)) {
-      const sub = p % 12 === 0 ? 'Do' + (p / 12 - 1) : (long ? '' : names[p % 12]);
-      html += `<div class="tk2 ${p % 12 === 0 ? 'c' : ''} ${cls}" data-p="${p}" style="left:${wi * W}px;width:${W - 2}px"><b>${label || (long ? '' : '·')}</b><span>${sub}</span></div>`;
+      const sub = p % 12 === 0 ? ((dock && W < 20) ? '' : 'Do' + (p / 12 - 1)) : ((long || (dock && W < 30)) ? '' : names[p % 12]);
+      html += `<div class="tk2 ${p % 12 === 0 ? 'c' : ''} ${cls}" data-p="${p}" style="left:${(wi * W).toFixed(1)}px;width:${(W - 2).toFixed(1)}px"><b>${label || ((long || dock) ? '' : '·')}</b><span>${sub}</span></div>`;
       wi++;
     } else {
-      html += `<div class="tk2 blk ${cls}" data-p="${p}" style="left:${wi * W - BW / 2 - 1}px;width:${BW}px"><b>${label}</b></div>`;
+      html += `<div class="tk2 blk ${cls}" data-p="${p}" style="left:${(wi * W - BW / 2 - 1).toFixed(1)}px;width:${BW.toFixed(1)}px"><b>${label}</b></div>`;
     }
   }
   $('typingKeys').innerHTML = html;
-  $('typingKeys').style.width = (wi * W) + 'px';
+  $('typingKeys').style.width = dock ? '100%' : (wi * W) + 'px';
   for (const [code, h] of TYPING.held) document.querySelector(`#typingKeys [data-p="${h.pitch}"]`)?.classList.add('down');
 }
 // 🎹 短鋼琴／長鋼琴
@@ -3838,7 +3882,7 @@ $('typingKeys').addEventListener('pointerdown', (e) => {
 });
 // 拖曳面板
 $('typingHead').addEventListener('pointerdown', (e) => {
-  if (e.target.closest('button, select')) return;
+  if (IS_IOS || e.target.closest('button, select')) return;   // iPad／iPhone 固定在底部，不拖曳
   const p = $('typingPanel'), r = p.getBoundingClientRect();
   const dx = e.clientX - r.left, dy = e.clientY - r.top;
   $('typingHead').setPointerCapture(e.pointerId);
@@ -3853,11 +3897,32 @@ function setTyping(on) {
   TYPING.on = on;
   $('typingPanel').hidden = !on;
   $('btnTyping').classList.toggle('on', on);
+  if (IS_IOS) {
+    // 說明只在第一次打開時出現
+    const tip = $('typingTouchTip');
+    if (tip && on) { let seen = false; try { seen = localStorage.getItem('typingTipSeen') === '1'; localStorage.setItem('typingTipSeen', '1'); } catch {} tip.hidden = seen; }
+    updateDock();
+  }
   if (on) {
     ensureTypingTrack();
     renderTyping();
     engine.init().then(() => { const t = typingTrack(); engine.sampler(t?.instrument || 'acoustic_grand_piano'); });
   } else { for (const k of [...TYPING.held.keys()]) typingUp(k); }
+}
+// iPad／iPhone：鋼琴佔掉畫面最下面一塊，上面的音軌區、音符編輯器自動讓出這塊空間
+function updateDock() {
+  const h = TYPING.on ? Math.ceil($('typingPanel').getBoundingClientRect().height) : 0;
+  const v = h + 'px';
+  if (document.documentElement.style.getPropertyValue('--dock-h') === v) return;
+  document.documentElement.style.setProperty('--dock-h', v);
+  document.body.classList.toggle('docked', h > 0);
+  if (S.editorId) roll.resize();
+  if (S.proj) layout();
+}
+if (IS_IOS) {
+  new ResizeObserver(() => updateDock()).observe($('typingPanel'));
+  let rz = 0;
+  window.addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (TYPING.on) renderTyping(); updateDock(); }); });
 }
 $('btnTyping').onclick = () => setTyping(!TYPING.on);
 $('typingClose').onclick = () => setTyping(false);
@@ -3871,7 +3936,7 @@ async function typingDown(code, absPitch = null) {
   document.querySelector(`#typingKeys [data-p="${pitch}"]`)?.classList.add('down');
   onMidiData({ t: 'on', n: pitch, v: TYPING.vel });
   await engine.init();
-  if (engine.ctx.state !== 'running') await engine.ctx.resume();
+  await wakeAudio();
   const t = typingTrack();
   const smp = engine.sampler(t?.instrument || 'acoustic_grand_piano');
   h.g = engine.ctx.createGain(); h.g.connect(engine.master);
