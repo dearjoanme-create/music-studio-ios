@@ -1,5 +1,5 @@
 // 鋼琴捲簾編輯器（滑鼠、觸控、觸控筆都能用）
-import { quantizeNotes, isTriplet } from './quantize.js?v=2.6';
+import { quantizeNotes, isTriplet } from './quantize.js?v=2.6.1';
 const LOW = 21, HIGH = 108, ROW = 14, KEYW = 56, RULER = 22;
 const BLACK = new Set([1, 3, 6, 8, 10]);
 const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];

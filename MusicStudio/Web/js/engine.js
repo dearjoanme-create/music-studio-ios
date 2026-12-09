@@ -103,12 +103,12 @@ class Sampler {
     if (this.fallback || !this.buffers.size) {
       src = ctx.createOscillator();
       src.type = 'triangle';
-      src.frequency.value = 440 * Math.pow(2, (pitch - 69) / 12);
+      src.frequency.value = 440 * (this.engine.tune || 1) * Math.pow(2, (pitch - 69) / 12);
     } else {
       const [buf, rate] = this.nearest(pitch);
       src = ctx.createBufferSource();
       src.buffer = buf;
-      src.playbackRate.value = rate;
+      src.playbackRate.value = rate * (this.engine.tune || 1);
     }
     src.connect(g);
     src.start(when);
@@ -133,6 +133,7 @@ class DrumKit {
   constructor(engine, kind = 'drums') { this.engine = engine; this.kind = kind; this.fallback = false; this.ready = Promise.resolve(); this.name = kind; }
   play(pitch, when, dur, vel, dest, ctx = this.engine.ctx) {
     const kind = this.kind;
+    const T = this.engine.tune || 1;   // 432Hz 時整組鼓一起調低
     const amp = Math.pow(Math.max(1, vel) / 127, 1.5);
     const out = ctx.createGain();
     out.connect(dest);
@@ -144,7 +145,7 @@ class DrumKit {
     };
     const noise = (filterType, freq, peak, decay, q = 0.7, attack = 0.001, to = out) => {
       const n = ctx.createBufferSource(); n.buffer = noiseBuf(ctx);
-      const f = ctx.createBiquadFilter(); f.type = filterType; f.frequency.value = freq; f.Q.value = q;
+      const f = ctx.createBiquadFilter(); f.type = filterType; f.frequency.value = freq * T; f.Q.value = q;
       const g = ctx.createGain(); env(g, peak, decay, attack);
       n.connect(f); f.connect(g); g.connect(to);
       n.start(when, Math.random() * 0.5); n.stop(when + attack + decay + 0.05);
@@ -152,7 +153,7 @@ class DrumKit {
     };
     const tone = (f0, f1, peak, decay, type = 'sine', sweep = 0.6) => {
       const o = ctx.createOscillator(); o.type = type;
-      o.frequency.setValueAtTime(f0, when); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), when + decay * sweep);
+      o.frequency.setValueAtTime(f0 * T, when); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1 * T), when + decay * sweep);
       const g = ctx.createGain(); env(g, peak, decay);
       o.connect(g); g.connect(out); o.start(when); o.stop(when + decay + 0.05);
       nodes.push(o); return o;
@@ -160,10 +161,10 @@ class DrumKit {
     // 金屬聲（鈸、腳踏鈸）：六個方波疊在一起再濾波，類似經典鼓機的做法
     const metal = (peak, decay, hp = 7000, attack = 0.001) => {
       const bus = ctx.createGain(); env(bus, peak, decay, attack);
-      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 10000; bp.Q.value = 0.6;
-      const h = ctx.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = hp;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 10000 * T; bp.Q.value = 0.6;
+      const h = ctx.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = hp * T;
       for (const r of [2, 3, 4.16, 5.43, 6.79, 8.21]) {
-        const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = 40 * r * 1.3;
+        const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = 40 * r * 1.3 * T;
         const og = ctx.createGain(); og.gain.value = 0.16;
         o.connect(og); og.connect(bp); o.start(when); o.stop(when + attack + decay + 0.05); nodes.push(o);
       }
@@ -181,7 +182,7 @@ class DrumKit {
     } else if (p === 37) {                                        // 邊擊
       tone(1750, 1600, 0.35 * amp, 0.035, 'triangle'); tone(520, 480, 0.25 * amp, 0.05, 'square'); noise('bandpass', 3500, 0.2 * amp, 0.03, 2);
     } else if (p === 39) {                                        // 拍手
-      for (const d of [0, 0.011, 0.022]) { const n = ctx.createBufferSource(); n.buffer = noiseBuf(ctx); const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1300; f.Q.value = 1.2; const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, when + d); g.gain.linearRampToValueAtTime(0.5 * amp, when + d + 0.001); g.gain.exponentialRampToValueAtTime(0.0001, when + d + (d === 0.022 ? 0.18 : 0.01)); n.connect(f); f.connect(g); g.connect(out); n.start(when + d); n.stop(when + d + 0.25); nodes.push(n); }
+      for (const d of [0, 0.011, 0.022]) { const n = ctx.createBufferSource(); n.buffer = noiseBuf(ctx); const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1300 * T; f.Q.value = 1.2; const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, when + d); g.gain.linearRampToValueAtTime(0.5 * amp, when + d + 0.001); g.gain.exponentialRampToValueAtTime(0.0001, when + d + (d === 0.022 ? 0.18 : 0.01)); n.connect(f); f.connect(g); g.connect(out); n.start(when + d); n.stop(when + d + 0.25); nodes.push(n); }
     } else if (p === 42 || p === 44) {                            // 腳踏鈸（閉）
       if (kind === 'drums_brush') noise('highpass', 6000, 0.14 * amp, 0.05, 0.6, 0.004);
       else metal((kind === 'drums_808' ? 0.32 : 0.26) * amp, p === 44 ? 0.04 : 0.055);
@@ -201,9 +202,9 @@ class DrumKit {
       const f = { 60: 420, 61: 330, 62: 360, 63: 300, 64: 210 }[p];
       tone(f * 1.15, f, 0.6 * amp, p === 62 ? 0.06 : 0.22, 'sine', 0.2); noise('bandpass', 2200, 0.08 * amp, 0.02, 2);
     } else if (p === 56) {                                        // 牛鈴
-      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = 2;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900 * T; bp.Q.value = 2;
       const g = ctx.createGain(); env(g, 0.3 * amp, 0.25); bp.connect(g); g.connect(out);
-      for (const f of [540, 800]) { const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = f; o.connect(bp); o.start(when); o.stop(when + 0.32); nodes.push(o); }
+      for (const f of [540, 800]) { const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = f * T; o.connect(bp); o.start(when); o.stop(when + 0.32); nodes.push(o); }
     } else if (p === 75 || p === 76 || p === 77) {                // 木魚、梆子
       tone(p === 75 ? 2500 : p === 76 ? 1300 : 900, 800, 0.4 * amp, 0.05, 'sine', 0.3);
     } else noise('bandpass', 3000, 0.3 * amp, 0.1);
@@ -217,6 +218,7 @@ export class Engine {
     this.ctx = null;
     this.samplers = new Map();
     this.onWarn = null;
+    this.tune = 1;                       // 1 = A440；432/440 = A432
   }
   async init() {
     if (this.ctx) return;
@@ -226,7 +228,7 @@ export class Engine {
     this.metroGain = this.ctx.createGain();
     this.metroGain.gain.value = 0.6;
     this.metroGain.connect(this.ctx.destination);
-    await this.ctx.audioWorklet.addModule('/static/js/recorder-worklet.js?v=2.6');
+    await this.ctx.audioWorklet.addModule('/static/js/recorder-worklet.js?v=2.6.1');
   }
   sampler(name) {
     if (isDrumKit(name)) { if (!this.samplers.has(name)) this.samplers.set(name, new DrumKit(this, name)); return this.samplers.get(name); }

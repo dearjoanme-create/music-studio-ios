@@ -21,6 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 使用 Xcode 27（Apple 規定 2027 年 4 月起要用 iOS 27 SDK 上傳）
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          X=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X/Contents/Developer"; fi
+          xcodebuild -version
+
       - name: 檢查密鑰有沒有設定
         env:
           TEAM: ${{ secrets.APPLE_TEAM_ID }}

@@ -1,6 +1,6 @@
 // v2.6 伴奏引擎：猜調、配和弦（整句一起考慮）、讓開旋律的和弦排法、有人味的節奏
 // 只處理音符資料，不碰畫面。
-import { NOTE_NAMES, parseChord, diatonicChords } from './music.js?v=2.6';
+import { NOTE_NAMES, parseChord, diatonicChords } from './music.js?v=2.6.1';
 
 const pcOf = (p) => ((p % 12) + 12) % 12;
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }

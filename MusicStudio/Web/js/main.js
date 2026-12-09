@@ -1,12 +1,12 @@
-import { Engine, INSTRUMENTS, INST_BY_NAME, computePeaks, encodeWav, isDrumKit } from './engine.js?v=2.6';
-import { generateDrums, previewLanes, DRUM_STYLES, DRUM_KITS, melodyBars } from './drummer.js?v=2.6';
-import { PianoRoll } from './pianoroll.js?v=2.6';
-import { quantizeNotes, parseGrid, GRID_OPTIONS } from './quantize.js?v=2.6';
-import { rankKeys, harmonize, arrangeV2, chordFit, suggestChords, keyLabel } from './arranger.js?v=2.6';
-import { touchSurface, touchPan, enableLongPress } from './touch.js?v=2.6';
+import { Engine, INSTRUMENTS, INST_BY_NAME, computePeaks, encodeWav, isDrumKit } from './engine.js?v=2.6.1';
+import { generateDrums, previewLanes, DRUM_STYLES, DRUM_KITS, melodyBars } from './drummer.js?v=2.6.1';
+import { PianoRoll } from './pianoroll.js?v=2.6.1';
+import { quantizeNotes, parseGrid, GRID_OPTIONS } from './quantize.js?v=2.6.1';
+import { rankKeys, harmonize, arrangeV2, chordFit, suggestChords, keyLabel } from './arranger.js?v=2.6.1';
+import { touchSurface, touchPan, enableLongPress } from './touch.js?v=2.6.1';
 const IS_IOS = !!window.STUDIO_IOS;
-import { FX_DEFAULT, TRACK_PRESETS, MASTER_MODES, suggestPreset, createReverb, buildTrackChain, buildMaster, clipFadeNode, scheduleAuto, autoValueAt, arpeggiate, ARP_MODES, ARP_RATES } from './mix.js?v=2.6';
-import { parseChord, voiceChord, detectKey, keyName, keySymbol, diatonicChords, quickHarmonize, arrange, STYLES, PART_LABEL, NOTE_NAMES } from './music.js?v=2.6';
+import { FX_DEFAULT, TRACK_PRESETS, MASTER_MODES, suggestPreset, createReverb, buildTrackChain, buildMaster, clipFadeNode, scheduleAuto, autoValueAt, arpeggiate, ARP_MODES, ARP_RATES } from './mix.js?v=2.6.1';
+import { parseChord, voiceChord, detectKey, keyName, keySymbol, diatonicChords, quickHarmonize, arrange, STYLES, PART_LABEL, NOTE_NAMES } from './music.js?v=2.6.1';
 
 const $ = (id) => document.getElementById(id);
 const engine = new Engine();
@@ -318,6 +318,7 @@ function renderAll() {
   $('bpm').value = S.proj.bpm;
   $('timeSig').value = S.proj.timeSig.join('/');
   $('btnCountIn').classList.toggle('on', !!S.settings.count_in);
+  applyTune();
   $('rippleChk').checked = !!S.settings.ripple;
   renderBeatDots();
   renderTracks();
@@ -2037,23 +2038,26 @@ function scheduleSongFade(param, from, at, startNow, songEnd) {
   param.linearRampToValueAtTime(0.0001, at(songEnd));
 }
 const hasContent = (t) => (t.clips?.length || t.notes?.length);
-async function exportAudio(fmt, kind) {
+async function exportAudio(fmt, kind, hz = songHz()) {
   const tracks = S.proj.tracks.filter(t => hasContent(t) && (kind === 'stems' ? !t.mute : audible(t)));
   if (!tracks.length) { toast('沒有可以匯出的音軌（或都被靜音了）', 'err'); return; }
   if (S.playing) stopTransport();
   await saveNow();
   busy(kind === 'stems' ? '匯出分軌中…' : '混音匯出中…');
+  const sfx = hz === 432 ? '_432Hz' : '';
+  engine.tune = hz === 432 ? TUNE_432 : 1;   // 匯出時可以臨時用另一種，結束後還原
   try {
     const fd = new FormData();
     fd.append('fmt', fmt);
     if (kind === 'stems') {
-      for (const t of tracks) fd.append('files', encodeWav(await renderOffline([t], { withMaster: false })), `${t.name}.wav`);
+      for (const t of tracks) fd.append('files', encodeWav(await renderOffline([t], { withMaster: false })), `${t.name}${sfx}.wav`);
     } else {
-      fd.append('files', encodeWav(await renderOffline(tracks)), `${S.proj.name}.wav`);
+      fd.append('files', encodeWav(await renderOffline(tracks)), `${S.proj.name}${sfx}.wav`);
     }
     const r = await api(`/api/projects/${S.pid}/export_audio`, { method: 'POST', body: fd });
     toast(`已存到「匯出」資料夾：${r.files.join('、')}`, 'ok', 8000);
   } catch (e) { toast('匯出失敗：' + e.message, 'err', 8000); }
+  applyTune();
   busy(null);
 }
 function arpOverrides() {
@@ -2079,12 +2083,20 @@ async function exportXml() {
   } catch (e) { toast('匯出失敗：' + e.message, 'err'); }
   busy(null);
 }
+function tuneExportMenu(r, hz) {
+  showMenu(r.left, r.bottom + 4, [
+    { label: `${IS_IOS ? '🎧 M4A' : '🎧 MP3'}（${hz}Hz，整首混音）`, action: () => exportAudio('mp3', 'mix', hz) },
+    { label: `🎵 WAV（${hz}Hz，整首混音）`, action: () => exportAudio('wav', 'mix', hz) },
+    { label: `🎚 分軌 WAV（${hz}Hz）`, action: () => exportAudio('wav', 'stems', hz) },
+  ]);
+}
 $('btnExport').onclick = (e) => {
   const r = (e.currentTarget || e.target).getBoundingClientRect();
   showMenu(r.left, r.bottom + 4, [
     { label: IS_IOS ? '🎧 M4A（整首混音，適合分享）' : '🎧 MP3（整首混音，適合分享）', action: () => exportAudio('mp3', 'mix') },
     { label: '🎵 WAV（整首混音，無損音質）', action: () => exportAudio('wav', 'mix') },
     { label: '🎚 分軌 WAV（每一軌各一個檔）', action: () => exportAudio('wav', 'stems') },
+    { label: songHz() === 432 ? '🎵 改用 440Hz 匯出（一般音高）…' : '🎵 432Hz 版本…', action: () => tuneExportMenu(r, songHz() === 432 ? 440 : 432) },
     { label: '🎹 MIDI（音符，可以拉進 Reaper 換音色）', action: exportMidi },
     !IS_IOS && { label: '🎼 樂譜 MusicXML（用 MuseScore 打開）', action: exportXml },
   ]);
@@ -2296,6 +2308,26 @@ $('btnCountIn').onclick = () => {
   renderAll();
   if (S.editorId) roll.updateSize();
   toast(S.settings.count_in ? '預備拍：開。錄音前會先數一小節，最左邊會出現預備拍區域。' : '預備拍：關。按下錄音就直接開始錄。', 'ok');
+};
+// ---------- 432Hz：每首歌各自記住（S.proj.tuning = 440 或 432）
+const TUNE_432 = 432 / 440;
+const songHz = () => (S.proj?.tuning === 432 ? 432 : 440);
+function applyTune() {
+  const hz = songHz();
+  engine.tune = hz === 432 ? TUNE_432 : 1;
+  const b = $('btnTune');
+  b.textContent = `A=${hz}`;
+  b.classList.toggle('on', hz === 432);
+}
+$('btnTune').onclick = () => {
+  if (!S.proj) return;
+  const was = S.playing ? S.playhead : null;
+  if (was != null) stopTransport();
+  S.proj.tuning = songHz() === 432 ? 440 : 432;
+  commit();
+  applyTune();
+  if (was != null) startTransport(was);
+  toast(songHz() === 432 ? 'A=432Hz：整首歌的音高調低一點點（速度不變）。這首歌會記住這個設定，匯出也會用 432Hz。' : 'A=440Hz：一般的標準音高。', 'ok', 6000);
 };
 $('btnSplit').onclick = splitAtPlayhead;
 $('rippleChk').onchange = (e) => { S.settings.ripple = e.target.checked; $('edRipple').checked = e.target.checked; saveSettings(); };

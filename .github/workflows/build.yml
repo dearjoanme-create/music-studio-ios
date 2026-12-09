@@ -28,8 +28,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 顯示 Xcode 版本
-        run: xcodebuild -version
+      - name: 使用 Xcode 27（Apple 規定 2027 年 4 月起要用 iOS 27 SDK 上傳）
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          X=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X/Contents/Developer"; fi
+          xcodebuild -version
 
       - name: 安裝 XcodeGen 並產生專案
         run: |
