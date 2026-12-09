@@ -1,0 +1,917 @@
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test -project MusicStudio.xcodeproj -scheme MusicStudio -destination "platform=iOS Simulator,id=6258D2C3-165A-44AB-BB24-00C7C434F5C8" -resultBundlePath result.xcresult -parallel-testing-enabled NO -retry-tests-on-failure -test-iterations 2
+
+Retrying tests on failure. Running tests repeatedly up to 2 times.
+
+Writing result bundle at path:
+	/Users/runner/work/music-studio-ios/music-studio-ios/result.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'MusicStudioUITests' in project 'MusicStudio'
+        ➜ Explicit dependency on target 'MusicStudio' in project 'MusicStudio'
+    Target 'MusicStudio' in project 'MusicStudio' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: dafbf41d4add566731ae40a9dc2b3ea0
+Build description path: /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/XCBuildData/dafbf41d4add566731ae40a9dc2b3ea0.xcbuilddata
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio-8aacde1133f50a0ee106429c9844d5c0-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio-8aacde1133f50a0ee106429c9844d5c0-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+CreateBuildDirectory /Users/runner/Library/Developer/Xcode/DerivedData/CompilationCache.noindex
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    builtin-create-build-directory /Users/runner/Library/Developer/Xcode/DerivedData/CompilationCache.noindex
+
+ClangStatCache /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache
+    cd /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio.xcodeproj
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -o /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/empty-MusicStudioUITests.plist (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/empty-MusicStudioUITests.plist
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests_const_extract_protocols.json (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.SwiftFileList (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.SwiftConstValuesFileList (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.LinkFileList (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-OutputFileMap.json (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.hmap (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.DependencyStaticMetadataFileList (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.DependencyMetadataFileList (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-project-headers.hmap (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-own-target-headers.hmap (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-generated-files.hmap (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-all-target-headers.hmap (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-all-non-framework-target-headers.hmap (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources/Entitlements-Simulated.plist (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources/Entitlements-Simulated.plist
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio_const_extract_protocols.json (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.SwiftFileList (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.SwiftConstValuesFileList (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.LinkFileList (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-OutputFileMap.json (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.hmap (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.DependencyMetadataFileList (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.DependencyStaticMetadataFileList (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-project-headers.hmap (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-own-target-headers.hmap (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-generated-files.hmap (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-all-target-headers.hmap (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-all-non-framework-target-headers.hmap (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-DebugDylibPath-normal-arm64.txt (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-DebugDylibInstallName-normal-arm64.txt (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/Entitlements-Simulated.plist (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    write-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/Entitlements-Simulated.plist
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app
+
+ProcessProductPackaging "" /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.app-Simulated.xcent (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.com.alab.musicstudio";
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.app-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.app-Simulated.xcent /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.app-Simulated.xcent.der (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /usr/bin/derq query -f xml -i /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.app-Simulated.xcent -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.app-Simulated.xcent.der --raw
+
+Ld /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/__preview.dylib normal (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -install_name @rpath/MusicStudio.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio_dependency_info.dat -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.app-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/__preview.dylib
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_output/unthinned (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_output/thinned (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Assets.xcassets (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/actool /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Assets.xcassets --compile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator --bundle-identifier com.alab.musicstudio --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/Web /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Web (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Web /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app
+
+CompileAssetCatalogVariant thinned /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Assets.xcassets (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/actool /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Assets.xcassets --compile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --filter-for-thinning-device-configuration iPhone19,4 --filter-for-device-os-version 27.2 --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphonesimulator
+/* com.apple.actool.compilation-results */
+/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Assets.xcassets (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-linkAssetCatalog --thinned /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app --plist-output /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/Assets.car (in target 'MusicStudio' from project 'MusicStudio')
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/AppIcon76x76@2x~ipad.png (in target 'MusicStudio' from project 'MusicStudio')
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/AppIcon60x60@2x.png (in target 'MusicStudio' from project 'MusicStudio')
+
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/Info.plist /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Info.plist (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-infoPlistUtility /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/assetcatalog_generated_info.plist -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/Info.plist
+
+SwiftDriver MusicStudio normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-SwiftDriver -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MusicStudio -Onone @/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -F /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-Swift.h -working-directory /Users/runner/work/music-studio-ios/music-studio-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stddef-54WVX14UOPGE3IR14W59Q2GN6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ptrauth-48A1F2QO5UKMG3XXPBV87YHQY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreAudioKitPrivate-ETDWDM20TJ9741QYI78K6X5O6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/DeveloperToolsSupport-2HITVQ7Z0SY1AGCN0ESBCU694.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ptrcheck-9NT9MNU0XGQGWWHW666F6CZAO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_AvailabilityInternal-7PFAVAQVZ255J47RE6TU4AG5O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdarg-76ZOKIUCHDBPDWNFNKLI8TTHH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/SwiftShims-3L29RJOGGOQW4HMA76HK5F80A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdbool-6DCUYBM6HSD4W1YV2MAX3L8U3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_float-273MNWTJZOJSDAPZUK682MN53.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-9U7BLJOXHC7Z8D3WZ6OBQANB4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation1-5AMJ3KVBB5HAQSP7FE93Y8Y57.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation2-2ON80T437BNUHLZLJCQD5DC4C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_limits-EUS3OTTC4DW0ZTE7OMJFUP402.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/string_h-7KL76QT8UAB7Z4IOI4XAGG8O2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/sys_types-28IWUDRT2EVCHETH3XLK2LV6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_tgmath-7M132FDZXXP7X2XIAAFIZFVHR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdint-F5FO1YUWCK2NJ08SUHCVU0JYX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdatomic-DH19UDDDL3HLUYFS0C1649OQP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_intrinsics-87SYV71V288YKV24T377WD44R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-1W9LS2KEX3HSQOAZIF2BIW5C5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_Builtin_inttypes-35F33ET6MCUU3KEIFKTSZKMM6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Darwin-DHU32JOKGY2V0SG8FD8DS6B0Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/simd-5XY2K0ZIV9WX03GHN9GNR3PQD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ObjectiveC-7G8M60KZTP8FUSEQUGWK9UQ5B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/MachO-6CPR2A7PIEDBBO4YHVWG7LFM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/os_object-8ZFK4IB5BCDD5X699BCGM35V0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/os_workgroup-1OHD72HJBLPU8U28XS8QX64LS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Spatial-55ZZTJULC9WPBLD81WKF58UXR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Dispatch-9GXYOYC44C8B1L5ROI357U2Y4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/XPC-2ARPCW6EGTEWP0LURRC4SCWOE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/dnssd-5PBXQCCQ8T8NWU6428BOPG22.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreFoundation-CF49P67RQ8XIUKJ75CKYQATUF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/os-7YJBAEKPDUXXJ77LSLDPXTD3G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreAudioTypes-60CMKIHMBOXYLVGLIL3J74W2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CFNetwork-6P9NP8LVP0FKJ49JSEZE9CIVF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Security-AOM2JOF01DKOFV7W9STCUJIN0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreGraphics-DFHOJCFLCN7D7SQPUD4EVVQ41.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreAudio-2EEW5XYZF9V31SE9CTDJPMOCI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Foundation-2OKB6HS48SMWZR8XDSOW0XDOK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/ImageIO-55OI1QMIRLSIW6FDB0FEWWMF0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreText-XSLKAPOKPI0OKVCLXN1TJ223.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/UserNotifications-5JYOOR9RUMRGQPBAWOJO0U4OK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-D8H4MOKAWPH24S82RZXBDQYB8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Symbols-6LH7F31HRS84DWFYSUOBQ8V0S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreTransferable-E4P3CECOYDP33BE4EZIPVF0VN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/OpenGLES-E86K7T05JFOKJCQANMIIA03MZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/FileProvider-2JALBM18EWT9IJSI05EWS9OT9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/DataDetection-DMOF1SMW648ZQO9LKTMR0JZA1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Network-AUS8X831LS29TV26LZW4M2JTH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreData-7DCSN0U9UFYPA5G3I6KNFYFD6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/_LocationEssentials-17Q57WCKEB1CI19WNXO1O3ICB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/OSLog-CTWKE6SNRBISJISSVG12F754A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/AVRouting-1LU6EMC09KWGKNVRQ4MR590WO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreMIDI-9KK12UXZLBAK5WNCUGP8F4OVY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Accessibility-DNODP9TN6IKQH36X4X0ZOR2NV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/UIUtilities-BKPORA5MZ979KILQUUJ2VQT7L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreLocation-CNQIJJSCYK1WFBTCSNKYWRNYS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/AudioToolbox-B8VO7S7GRRAW8Z0DUB8Q5ROZE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/IOSurface-2I270E7G802WK4PAAQP0XIKNY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreMotion-9P4XL2NXWUC8SZUVPQU254JWQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/Metal-DJWJBXC7DCJD86BJNJYKKQ90F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/AudioUnit-9SZSVYGHIHAHVRGOSHYKIIL3F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreVideo-2799PI1PWF30H6X7BF7Y4G4CC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreImage-3AT10U10K5L38UMXR7GB7TFVF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreMedia-4EPUQI7S6PE8XFU9JQ2YX282T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/QuartzCore-3FOS21XAWC48LK0A5BR2K9RDL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/SwiftUICore-DNNPVHTJ32D0P62VO53CUX1NV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/UIKit-D8N6Y7SYS1LENXQXPT8M7737B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/AVFAudio-B1O6AZKAYRTFMCUW7JM6R51M4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/VideoToolbox-A72Z455FG7322PBSHAWXLJD2U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/MediaToolbox-6U82PP9ZFOBG7YN734ZRH6Z1U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/AVFoundation-ELHD16K38T25F73OSHTOQOS58.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/WebKit-1P5S3C0JK0J22JMSJ9630RFPK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/CoreAudioKit-2VQXU7O3TYHOLN3RVBERDDFTO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules/SwiftUI-2WT1SQ8N6B0ZCMHHMORWDO7BD.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ MusicStudio (in target 'MusicStudio' from project 'MusicStudio')
+
+SwiftCompile normal arm64 (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    
+
+SwiftCompile normal arm64 Compiling\ Presenter.swift,\ Storage.swift /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Presenter.swift /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Storage.swift (in target 'MusicStudio' from project 'MusicStudio')
+
+SwiftCompile normal arm64 /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Presenter.swift (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-SwiftPerFileCompile Presenter.swift
+
+SwiftCompile normal arm64 /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/Storage.swift (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-SwiftPerFileCompile Storage.swift
+
+SwiftCompile normal arm64 Compiling\ StudioWebView.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/StudioWebView.swift /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'MusicStudio' from project 'MusicStudio')
+
+SwiftCompile normal arm64 /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/StudioWebView.swift (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-SwiftPerFileCompile StudioWebView.swift
+
+SwiftCompile normal arm64 /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftCompile normal arm64 Compiling\ ApiBridge.swift,\ MIDIManager.swift,\ MusicStudioApp.swift /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/ApiBridge.swift /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/MIDIManager.swift /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/MusicStudioApp.swift (in target 'MusicStudio' from project 'MusicStudio')
+
+SwiftCompile normal arm64 /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/ApiBridge.swift (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-SwiftPerFileCompile ApiBridge.swift
+
+SwiftCompile normal arm64 /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/MIDIManager.swift (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-SwiftPerFileCompile MIDIManager.swift
+
+SwiftCompile normal arm64 /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudio/MusicStudioApp.swift (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-SwiftPerFileCompile MusicStudioApp.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for MusicStudio (in target 'MusicStudio' from project 'MusicStudio')
+
+SwiftDriver\ Compilation\ Requirements MusicStudio normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MusicStudio -Onone @/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -F /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-Swift.h -working-directory /Users/runner/work/music-studio-ios/music-studio-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling StudioWebView.swift, GeneratedAssetSymbols.swift (in target 'MusicStudio' from project 'MusicStudio')
+
+SwiftMergeGeneratedHeaders /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/MusicStudio-Swift.h /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-Swift.h (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-Swift.h -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/MusicStudio-Swift.h
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.swiftmodule (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.swiftdoc (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.abi.json (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.swiftsourceinfo (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.swiftsourceinfo /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+ProcessProductPackaging "" /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.xctest-Simulated.xcent (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    
+    Entitlements:
+    
+    {
+    "application-identifier" = "FAKETEAMID.com.alab.musicstudio.uitests.xctrunner";
+    "keychain-access-groups" =     (
+        "FAKETEAMID.com.alab.musicstudio.uitests.xctrunner"
+    );
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.xctest-Simulated.xcent
+
+ProcessProductPackagingDER /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.xctest-Simulated.xcent /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.xctest-Simulated.xcent.der (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /usr/bin/derq query -f xml -i /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.xctest-Simulated.xcent -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.xctest-Simulated.xcent.der --raw
+
+SwiftDriver MusicStudioUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-SwiftDriver -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MusicStudioUITests -Onone @/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-Swift.h -working-directory /Users/runner/work/music-studio-ios/music-studio-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling ApiBridge.swift, MIDIManager.swift, MusicStudioApp.swift (in target 'MusicStudio' from project 'MusicStudio')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Presenter.swift, Storage.swift (in target 'MusicStudio' from project 'MusicStudio')
+
+SwiftDriver\ Compilation MusicStudio normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MusicStudio -Onone @/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -F /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio-Swift.h -working-directory /Users/runner/work/music-studio-ios/music-studio-ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/MusicStudio.debug.dylib normal (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -filelist /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.LinkFileList -install_name @rpath/MusicStudio.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/MusicStudio.debug.dylib
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-CYCMUNWG3GIKYG4QL34N5HMFW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-39R1AZ4ELMNX3CYHE0AV9GH4B.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-2ET31C74QGHLC.swiftmodule
+
+ConstructStubExecutorLinkFileList /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-ExecutorLinkFileList-normal-arm64.txt (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    construct-stub-executor-link-file-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/MusicStudio.debug.dylib /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'MusicStudio' from project 'MusicStudio')
+
+Ld /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/MusicStudio normal (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.app-Simulated.xcent.der /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/MusicStudio.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/MusicStudio
+
+ExtractAppIntentsMetadata (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.F2WeXg/Metal.xctoolchain --module-name MusicStudio --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.alab.musicstudio --output /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/MusicStudio --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/Objects-normal/arm64/MusicStudio.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-09 12:25:59.767 appintentsmetadataprocessor[5553:22959] Starting App Intents metadata extraction
+2026-12-09 12:25:59.821 appintentsmetadataprocessor[5553:22959] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/MusicStudio.debug.dylib --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.F2WeXg/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/ssu --bundle-id com.alab.musicstudio --product-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/Metadata.appintents --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudio.build/MusicStudio.DependencyMetadataFileList --source-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/Info.plist --archive-ssu-assets
+2026-12-09 12:25:59.959 appintentsnltrainingprocessor[5587:23029] Parsing options for appintentsnltrainingprocessor
+2026-12-09 12:25:59.962 appintentsnltrainingprocessor[5587:23029] Starting AppIntents SSU YAML Generation
+2026-12-09 12:25:59.967 appintentsnltrainingprocessor[5587:23029] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/MusicStudio.debug.dylib (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/MusicStudio.debug.dylib
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-3AIDEGOQVA6HV.swiftmodule
+
+CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/__preview.dylib (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app/__preview.dylib
+
+CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app
+
+RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app
+
+Validate /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-validationUtility /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app (in target 'MusicStudio' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudio.app
+
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/Info.plist /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/empty-MusicStudioUITests.plist (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-infoPlistUtility /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/empty-MusicStudioUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/Info.plist
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ MusicStudioUITests (in target 'MusicStudioUITests' from project 'MusicStudio')
+
+SwiftCompile normal arm64 (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    
+
+SwiftCompile normal arm64 Compiling\ SmokeTests.swift /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudioUITests/SmokeTests.swift (in target 'MusicStudioUITests' from project 'MusicStudio')
+
+SwiftCompile normal arm64 /Users/runner/work/music-studio-ios/music-studio-ios/MusicStudioUITests/SmokeTests.swift (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-SwiftPerFileCompile SmokeTests.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for MusicStudioUITests (in target 'MusicStudioUITests' from project 'MusicStudio')
+
+SwiftDriver\ Compilation\ Requirements MusicStudioUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MusicStudioUITests -Onone @/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-Swift.h -working-directory /Users/runner/work/music-studio-ios/music-studio-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources/MusicStudioUITests-Swift.h /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-Swift.h (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-Swift.h -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources/MusicStudioUITests-Swift.h
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.swiftmodule (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.swiftmodule /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.swiftdoc (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.swiftdoc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.abi.json (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.abi.json /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.swiftsourceinfo (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.swiftsourceinfo /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling SmokeTests.swift (in target 'MusicStudioUITests' from project 'MusicStudio')
+
+SwiftDriver\ Compilation MusicStudioUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MusicStudioUITests -Onone @/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -parse-as-library -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator27.2-24B8118-9aa026f88bf9ed31cff8761912ac5bd1414ec6ff3c837c3a1760e1fb4ff3fe25.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests-Swift.h -working-directory /Users/runner/work/music-studio-ios/music-studio-ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/MusicStudioUITests normal (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks -filelist /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/MusicStudioUITests
+
+ExtractAppIntentsMetadata (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.F2WeXg/Metal.xctoolchain --module-name MusicStudioUITests --sdk-root /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk --xcode-version 27B52 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.alab.musicstudio.uitests --output /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/MusicStudioUITests --dependency-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests_dependency_info.dat --stringsdata-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.SwiftFileList --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/Objects-normal/arm64/MusicStudioUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-09 12:26:02.470 appintentsmetadataprocessor[5633:23162] Starting App Intents metadata extraction
+2026-12-09 12:26:02.476 appintentsmetadataprocessor[5633:23162] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CopySwiftLibs /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/MusicStudioUITests --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/Frameworks --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/PlugIns --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/SystemExtensions --scan-folder /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.2.47.0.F2WeXg/Metal.xctoolchain --toolchain /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+AppIntentsSSUTraining (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/ssu --bundle-id com.alab.musicstudio.uitests --product-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/MusicStudio.build/Debug-iphonesimulator/MusicStudioUITests.build/MusicStudioUITests.DependencyMetadataFileList --source-file /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/Info.plist --archive-ssu-assets
+2026-12-09 12:26:02.558 appintentsnltrainingprocessor[5634:23164] Parsing options for appintentsnltrainingprocessor
+2026-12-09 12:26:02.559 appintentsnltrainingprocessor[5634:23164] Starting AppIntents SSU YAML Generation
+2026-12-09 12:26:02.559 appintentsnltrainingprocessor[5634:23164] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /bin/mkdir -p /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app
+
+CopyPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/Info.plist /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME MusicStudioUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.alab.musicstudio.uitests.xctrunner --macro-expansion TESTPRODUCTNAME MusicStudioUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.alab.musicstudio.uitests --copy-value UIDeviceFamily /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest/Info.plist --outdir /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app -- /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+CopyAndPreserveArchs /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/MusicStudioUITests-Runner (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/MusicStudioUITests-Runner -extract arm64
+
+Copy /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PkgInfo /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app
+
+CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest
+
+CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app
+/Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest
+
+Touch /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest (in target 'MusicStudioUITests' from project 'MusicStudio')
+    cd /Users/runner/work/music-studio-ios/music-studio-ios
+    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Products/Debug-iphonesimulator/MusicStudioUITests-Runner.app/PlugIns/MusicStudioUITests.xctest
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/SDKExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/Library/Developer/Xcode/DerivedData/MusicStudio-aiskeopgugyelsfibnbpnutiuwzp/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+2026-12-09 12:26:06.133 xcodebuild[3303:17246] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-09 12:26:07.492 xcodebuild[3303:17246] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x782c2c2c00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x102a8cdc0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-09 12:26:07.492 xcodebuild[3303:17246] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x782c2c2a00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x102a8cdc0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-09 12:26:07.498 xcodebuild[3303:17246] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x782c2c2a00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x102a8cdc0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-09 12:26:07.498 xcodebuild[3303:17246] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x782c2c2a00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x102a8cdc0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-09 12:26:07.498 xcodebuild[3303:17246] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x782c2c2c00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x102a8cdc0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-09 12:26:07.499 xcodebuild[3303:17246] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x782c2c2c00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x102a8cdc0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-09 12:26:07.517 xcodebuild[3303:17246] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x782c2c2a00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x102a8cdc0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-09 12:26:07.517 xcodebuild[3303:17246] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x782c2c2a00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x102a8cdc0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-09 12:26:07.517 xcodebuild[3303:17246] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x782c2c2c00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x102a8cdc0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-09 12:26:07.517 xcodebuild[3303:17246] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x782c2c2c00>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x102a8cdc0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-09 12:26:43.994397+0000 MusicStudioUITests-Runner[6545:26043] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-09 12:27:01.932.
+Test Suite 'MusicStudioUITests.xctest' started at 2026-12-09 12:27:01.937.
+Test Suite 'SmokeTests' started at 2026-12-09 12:27:01.937.
+Test Case '-[MusicStudioUITests.SmokeTests testDemoSong]' started (Iteration 1 of 2).
+    t =     0.02s Start Test at 2026-12-09 12:27:01.957
+    t =     1.18s Set Up
+    t =     1.19s Open com.alab.musicstudio
+    t =     1.19s     Launch com.alab.musicstudio
+2026-12-09 12:27:05.698 xcodebuild[3303:17246] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-09 12:27:05.699 xcodebuild[3303:17246] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[6545]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.C6Utt4/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a028310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.C6Utt4/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a0cc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+2026-12-09 12:27:05.821 xcodebuild[3303:17246] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+    t =     9.72s         Setting up automation session
+    t =    17.01s         Wait for com.alab.musicstudio to idle
+    t =    20.36s Waiting 20.0s for WebView (First Match) to exist
+    t =    21.40s     Checking `Expect predicate `existsNoRetry == 1` for object WebView (First Match)`
+    t =    21.41s         Checking existence of `WebView (First Match)`
+    t =    24.79s Find the Target Application 'com.alab.musicstudio'
+    t =    25.78s Added attachment named '01-開始畫面'
+    t =    25.78s Waiting 20.0s for "開始" Button to exist
+    t =    26.84s     Checking `Expect predicate `existsNoRetry == 1` for object "開始" Button`
+    t =    26.84s         Checking existence of `"開始" Button`
+    t =    29.07s         Capturing element debug description
+    t =    29.82s     Checking `Expect predicate `existsNoRetry == 1` for object "開始" Button`
+    t =    29.82s         Checking existence of `"開始" Button`
+    t =    33.04s Tap "開始" Button
+    t =    33.05s     Wait for com.alab.musicstudio to idle
+    t =    33.06s     Find the "開始" Button
+    t =    33.59s     Check for interrupting elements affecting "開始" Button
+    t =    33.72s         Wait for com.apple.springboard to idle
+    t =    34.00s     Synthesize event
+    t =    34.57s     Wait for com.alab.musicstudio to idle
+    t =    44.15s Find the Target Application 'com.alab.musicstudio'
+    t =    44.72s Added attachment named '02-示範歌曲-音符編輯器'
+    t =    44.72s Checking existence of `"✕" Button`
+    t =    45.11s Tap "✕" Button
+    t =    45.11s     Wait for com.alab.musicstudio to idle
+    t =    45.11s     Find the "✕" Button
+    t =    45.78s     Check for interrupting elements affecting "✕" Button
+    t =    46.63s         Wait for com.apple.springboard to idle
+    t =    46.84s     Synthesize event
+    t =    47.15s         Scroll element to visible
+    t =    47.15s         Find the "✕" Button
+    t =    48.36s         Computed hit point {442, 24} after scrolling to visible
+    t =    49.60s     Wait for com.alab.musicstudio to idle
+    t =    51.67s Find the Target Application 'com.alab.musicstudio'
+    t =    52.14s Added attachment named '03-音軌'
+    t =    52.14s Waiting 5.0s for Button (First Match) to exist
+    t =    53.20s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    53.20s         Checking existence of `Button (First Match)`
+    t =    54.15s Tap Button (First Match)
+    t =    54.15s     Wait for com.alab.musicstudio to idle
+    t =    54.29s     Find the Button (First Match)
+    t =    54.77s     Check for interrupting elements affecting "觸控鋼琴" Button
+    t =    54.87s         Wait for com.apple.springboard to idle
+    t =    55.07s     Synthesize event
+    t =    55.22s         Scroll element to visible
+    t =    55.22s         Find the "觸控鋼琴" Button
+    t =    55.77s         Computed hit point {-1, -1} after scrolling to visible
+    t =    55.78s         Failed: Not hittable: Button, {{305.0, 60.0}, {87.0, 37.0}}, label: '觸控鋼琴'
+    t =    56.79s     Retrying `Tap Button (First Match)` (attempt #2)
+    t =    56.79s         Wait for com.alab.musicstudio to idle
+    t =    56.80s         Find the "觸控鋼琴" Button
+    t =    57.06s         Check for interrupting elements affecting "觸控鋼琴" Button
+    t =    57.13s             Wait for com.apple.springboard to idle
+    t =    57.19s         Synthesize event
+    t =    57.24s             Scroll element to visible
+    t =    57.25s             Find the "觸控鋼琴" Button
+    t =    57.79s             Computed hit point {-1, -1} after scrolling to visible
+    t =    57.79s             Failed: Not hittable: Button, {{305.0, 60.0}, {87.0, 37.0}}, label: '觸控鋼琴'
+    t =    58.80s     Retrying `Tap Button (First Match)` (attempt #3)
+    t =    58.80s         Wait for com.alab.musicstudio to idle
+    t =    58.82s         Find the "觸控鋼琴" Button
+    t =    60.68s         Check for interrupting elements affecting "觸控鋼琴" Button
+    t =    60.78s             Wait for com.apple.springboard to idle
+    t =    60.97s         Synthesize event
+    t =    61.06s             Scroll element to visible
+    t =    61.06s             Find the "觸控鋼琴" Button
+    t =    62.16s             Computed hit point {-1, -1} after scrolling to visible
+    t =    62.16s             Failed: Not hittable: Button, {{305.0, 60.0}, {87.0, 37.0}}, label: '觸控鋼琴'
+    t =    62.17s Requesting snapshot of accessibility hierarchy for app with pid 7086
+/Users/runner/work/music-studio-ios/music-studio-ios/MusicStudioUITests/SmokeTests.swift:29: error: -[MusicStudioUITests.SmokeTests testDemoSong] : Failed to not hittable: Button, {{305.0, 60.0}, {87.0, 37.0}}, label: '觸控鋼琴'
+    t =    82.58s Tear Down
+Test Case '-[MusicStudioUITests.SmokeTests testDemoSong]' failed (130.197 seconds).
+Test Case '-[MusicStudioUITests.SmokeTests testDemoSong]' started (Iteration 2 of 2).
+    t =     0.01s Start Test at 2026-12-09 12:29:12.179
+    t =     0.91s Set Up
+    t =     0.95s Open com.alab.musicstudio
+    t =     0.95s     Launch com.alab.musicstudio
+    t =     0.95s         Terminate com.alab.musicstudio:7086
+/Users/runner/work/music-studio-ios/music-studio-ios/MusicStudioUITests/SmokeTests.swift:11: error: -[MusicStudioUITests.SmokeTests testDemoSong] : Failed to terminate com.alab.musicstudio:7086: Failed to terminate com.alab.musicstudio:0
+    t =    61.91s Tear Down
+2026-12-09 12:30:44.098 xcodebuild[3303:17246] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-09 12:30:44.103 xcodebuild[3303:17246] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-09 12:30:44.186 xcodebuild[3303:17246] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+Test Case '-[MusicStudioUITests.SmokeTests testDemoSong]' failed (92.082 seconds).
+Test Suite 'SmokeTests' failed at 2026-12-09 12:30:44.268.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 222.279 (222.330) seconds
+Test Suite 'MusicStudioUITests.xctest' failed at 2026-12-09 12:30:44.278.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 222.279 (222.340) seconds
+Test Suite 'All tests' failed at 2026-12-09 12:30:44.279.
+	 Executed 2 tests, with 2 failures (0 unexpected) in 222.279 (222.347) seconds
+2026-12-09 12:30:44.982 xcodebuild[3303:17246] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-09 12:30:44.982 xcodebuild[3303:17246] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-09 12:30:44.989 xcodebuild[3303:17246] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-12-09 12:32:39.048 xcodebuild[3303:17246] [MT] IDETestOperationsObserverDebug: 396.176 elapsed -- Testing started completed.
+2026-12-09 12:32:39.048 xcodebuild[3303:17246] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-09 12:32:39.048 xcodebuild[3303:17246] [MT] IDETestOperationsObserverDebug: 396.176 sec, +396.176 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/music-studio-ios/music-studio-ios/result.xcresult
+
+Failing tests:
+	SmokeTests.testDemoSong()
+	SmokeTests.testDemoSong()
+
+** TEST FAILED **
+
+Testing started

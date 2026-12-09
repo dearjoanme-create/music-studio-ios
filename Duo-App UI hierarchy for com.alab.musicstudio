@@ -1,0 +1,108 @@
+Application, 0x10b398dc0, pid: 7086, label: 'AI 編曲工作室' <App element pid: 7086>
+  Window (Main), 0x10b398f00, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 4410114048.3>
+    Other, 0x10b399040, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 4455729664.4>
+      Other, 0x10b399180, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 4455730304.5>
+        Other, 0x10b3992c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 4410182144.6>
+          Other, 0x10b399400, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 5269655456.7>
+            WebView, 0x10b399540, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 4410329600.8>
+              WebView, 0x10b399680, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 4410332160.9>
+                WebView, 0x10b3997c0, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 4411195392.15>
+                  Other, 0x10b399900, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 14671699012133430624.9999>
+                    Other, 0x10b399a40, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7235, elementOrHash.elementID: 4349331760.3>
+                      Other, 0x10b399b80, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7235, elementOrHash.elementID: 5246916000.4>
+                        Other, 0x10b399cc0, {{0.0, 0.0}, {466.0, 678.0}}, label: 'AI 編曲工作室', Focused <AX element pid: 7235, elementOrHash.elementID: 5246916032.5>
+                          Other, 0x10b399e00, {{0.0, 0.0}, {382.0, 57.0}}, label: 'banner', Focused <AX element pid: 7235, elementOrHash.elementID: 5246917792.6>
+                            Other, 0x10b399f40, {{46.0, 15.0}, {102.0, 26.0}}, label: '切換歌曲', value: 我的第一首歌, Focused <AX element pid: 7235, elementOrHash.elementID: 5246918592.19>
+                              Other, 0x10b39a080, {{0.0, 0.0}, {0.0, 0.0}}, Focused <AX element pid: 7235, elementOrHash.elementID: 5246918560.48>
+                            Button, 0x10b39a1c0, {{150.0, 16.0}, {24.0, 24.0}}, label: '新增一首歌', Focused <AX element pid: 7235, elementOrHash.elementID: 5246918624.20>
+                            Button, 0x10b39a300, {{176.0, 16.0}, {24.0, 24.0}}, label: '歌曲選項', Focused <AX element pid: 7235, elementOrHash.elementID: 5246918656.21>
+                            Button, 0x10b39a440, {{208.0, 9.0}, {36.0, 38.0}}, label: '回到開頭（Home）', Focused <AX element pid: 7235, elementOrHash.elementID: 5246918720.22>
+                            Button, 0x10b39a580, {{250.0, 6.0}, {44.0, 44.0}}, label: '播放／停止（空白鍵）', Focused <AX element pid: 7235, elementOrHash.elementID: 5246918752.23>
+                            Button, 0x10b39a6c0, {{300.0, 6.0}, {44.0, 44.0}}, label: '錄音（R）', Focused <AX element pid: 7235, elementOrHash.elementID: 5246918784.24>
+                            StaticText, 0x10b39a800, {{370.0, 16.0}, {77.0, 24.0}}, label: '001 · 1', value: 001 · 1, Focused <AX element pid: 7235, elementOrHash.elementID: 6397139072.55>
+                            TextField, 0x10b39a940, {{485.0, 17.0}, {44.0, 22.0}}, label: '速度（BPM）', value: 90, Focused <AX element pid: 7235, elementOrHash.elementID: 5246919008.26>
+                            Other, 0x10b39aa80, {{560.0, 14.0}, {42.0, 28.0}}, label: '拍號', value: 4/4, Focused <AX element pid: 7235, elementOrHash.elementID: 5246919136.27>
+                              Other, 0x10b39abc0, {{0.0, 0.0}, {0.0, 0.0}}, Focused <AX element pid: 7235, elementOrHash.elementID: 5246919104.49>
+                            Button, 0x10b39ad00, {{660.0, 9.0}, {32.0, 38.0}}, label: '復原（Ctrl+Z）', Focused <AX element pid: 7235, elementOrHash.elementID: 5246919360.28>
+                            Button, 0x10b39ae40, {{696.0, 9.0}, {32.0, 38.0}}, label: '重做（Ctrl+Y）', Focused, Disabled <AX element pid: 7235, elementOrHash.elementID: 5246919392.29>
+                            Button, 0x10b39af80, {{732.0, 9.0}, {41.0, 38.0}}, label: '整首歌的最後修飾：讓音量、質感更像成品', Focused <AX element pid: 7235, elementOrHash.elementID: 5246919424.30>
+                            Button, 0x10b39b0c0, {{777.0, 9.0}, {73.0, 38.0}}, label: '匯出', Focused <AX element pid: 7235, elementOrHash.elementID: 5246919456.31>
+                            Button, 0x10b39b200, {{854.0, 9.0}, {32.0, 38.0}}, label: '設定', Focused <AX element pid: 7235, elementOrHash.elementID: 5246919488.32>
+                          Button, 0x10b39b340, {{8.0, 60.0}, {102.0, 37.0}}, label: 'USB 鍵盤軌', Focused <AX element pid: 7235, elementOrHash.elementID: 5246917824.7>
+                          Button, 0x10b39b480, {{113.0, 60.0}, {99.0, 37.0}}, label: '空白音符軌', Focused <AX element pid: 7235, elementOrHash.elementID: 5246917856.8>
+                          Button, 0x10b39b5c0, {{215.0, 60.0}, {87.0, 37.0}}, label: '自動鼓手', Focused <AX element pid: 7235, elementOrHash.elementID: 5246917888.9>
+                          Button, 0x10b39b700, {{305.0, 60.0}, {87.0, 37.0}}, label: '觸控鋼琴', Focused <AX element pid: 7235, elementOrHash.elementID: 5246917920.10>
+                          Button, 0x10b39b840, {{395.0, 60.0}, {88.0, 37.0}}, label: '🎹 藍牙鋼琴', Focused <AX element pid: 7235, elementOrHash.elementID: 5246917952.11>
+                          Button, 0x10b39b980, {{486.0, 60.0}, {63.0, 37.0}}, label: '切割', Focused <AX element pid: 7235, elementOrHash.elementID: 5246917984.12>
+                          Other, 0x10b39bac0, {{556.0, 69.0}, {96.0, 19.0}}, label: '刪掉中間一段錄音後，後面的錄音自動往前接起來', Focused <AX element pid: 7235, elementOrHash.elementID: 5246915680.13>
+                            Switch, 0x10b39bc00, {{556.0, 69.0}, {96.0, 19.0}}, label: '刪掉中間一段錄音後，後面的錄音自動往前接起來', value: 0, Focused <AX element pid: 7235, elementOrHash.elementID: 5246916160.33>
+                            StaticText, 0x10b39bd40, {{579.0, 71.0}, {73.0, 16.0}}, label: '刪除後接起來', value: 刪除後接起來, Focused <AX element pid: 7235, elementOrHash.elementID: 5246921376.34>
+                          Other, 0x10b39be80, {{0.0, 101.0}, {382.0, 577.0}}, label: 'main', Focused <AX element pid: 7235, elementOrHash.elementID: 5246918016.14>
+                            Button, 0x106fb7480, {{6.0, 105.0}, {53.0, 21.0}}, label: '☑ 全選', Focused <AX element pid: 7235, elementOrHash.elementID: 5246921536.35>
+                            StaticText, 0x10b278500, {{117.0, 108.0}, {26.0, 18.0}}, label: '縮放', value: 縮放, Focused <AX element pid: 7235, elementOrHash.elementID: 5246921600.36>
+                            StaticText, 0x10b278280, {{12.0, 137.0}, {23.0, 15.0}}, label: '和弦', value: 和弦, Focused <AX element pid: 7235, elementOrHash.elementID: 5246921920.38>
+                            StaticText, 0x10b278640, {{48.0, 135.0}, {8.0, 18.0}}, label: 'C', value: C, Focused <AX element pid: 7235, elementOrHash.elementID: 6397140416.56>
+                            Button, 0x10b278000, {{61.0, 134.0}, {35.0, 20.0}}, label: '🔇', Focused <AX element pid: 7235, elementOrHash.elementID: 5246921984.39>
+                            Other, 0x10b2783c0, {{0.0, 158.0}, {150.0, 89.0}}, Focused <AX element pid: 7235, elementOrHash.elementID: 6397140480.57>
+                              TextField, 0x10b278140, {{6.0, 175.0}, {50.0, 25.0}}, label: '點這裡修改名稱', value: 小星星, Focused <AX element pid: 7235, elementOrHash.elementID: 6397145824.81>
+                              Button, 0x10b278a00, {{58.0, 175.0}, {29.0, 25.0}}, label: '🎹', Focused <AX element pid: 7235, elementOrHash.elementID: 6397145856.82>
+                              Button, 0x10b2788c0, {{88.0, 175.0}, {30.0, 25.0}}, label: '✨', Focused <AX element pid: 7235, elementOrHash.elementID: 6397145888.83>
+                              Button, 0x10b278780, {{119.0, 175.0}, {24.0, 25.0}}, label: '更多', Focused <AX element pid: 7235, elementOrHash.elementID: 6397145920.84>
+                              Button, 0x10b2b9900, {{22.0, 205.0}, {24.0, 25.0}}, label: '準備錄音（選好之後按上方的錄音鍵）', Focused <AX element pid: 7235, elementOrHash.elementID: 6397145984.85>
+                              Button, 0x10b2b97c0, {{52.0, 205.0}, {24.0, 25.0}}, label: '按一下靜音', Focused <AX element pid: 7235, elementOrHash.elementID: 6397146016.86>
+                              Button, 0x10b2b9400, {{82.0, 205.0}, {24.0, 25.0}}, label: '獨奏：只聽這一軌（再按一次取消）', Focused <AX element pid: 7235, elementOrHash.elementID: 6397146048.87>
+                            Other, 0x10b2b9680, {{0.0, 248.0}, {150.0, 89.0}}, Focused <AX element pid: 7235, elementOrHash.elementID: 6397140576.58>
+                              TextField, 0x10b2b9540, {{6.0, 265.0}, {80.0, 25.0}}, label: '點這裡修改名稱', value: 伴奏 鋼琴／吉他, Focused <AX element pid: 7235, elementOrHash.elementID: 6397146688.88>
+                              Button, 0x10b2b9040, {{88.0, 265.0}, {29.0, 25.0}}, label: '🎹', Focused <AX element pid: 7235, elementOrHash.elementID: 6397146720.89>
+                              Button, 0x10b2b9180, {{119.0, 265.0}, {24.0, 25.0}}, label: '更多', Focused <AX element pid: 7235, elementOrHash.elementID: 6397146752.90>
+                              Button, 0x10b2b8780, {{22.0, 295.0}, {24.0, 25.0}}, label: '按一下靜音', Focused <AX element pid: 7235, elementOrHash.elementID: 6397146816.91>
+                              Button, 0x10b2b8c80, {{52.0, 295.0}, {24.0, 25.0}}, label: '獨奏：只聽這一軌（再按一次取消）', Focused <AX element pid: 7235, elementOrHash.elementID: 6397146848.92>
+                            Other, 0x10b2b8dc0, {{0.0, 338.0}, {150.0, 89.0}}, Focused <AX element pid: 7235, elementOrHash.elementID: 6397140672.59>
+                              TextField, 0x10b2b8a00, {{6.0, 355.0}, {80.0, 25.0}}, label: '點這裡修改名稱', value: 伴奏 弦樂鋪底, Focused <AX element pid: 7235, elementOrHash.elementID: 6397147360.93>
+                              Button, 0x10b2b8f00, {{88.0, 355.0}, {29.0, 25.0}}, label: '🎹', Focused <AX element pid: 7235, elementOrHash.elementID: 6397147392.94>
+                              Button, 0x10b2b8b40, {{119.0, 355.0}, {24.0, 25.0}}, label: '更多', Focused <AX element pid: 7235, elementOrHash.elementID: 6397147424.95>
+                              Button, 0x10b2bb480, {{22.0, 385.0}, {24.0, 25.0}}, label: '按一下靜音', Focused <AX element pid: 7235, elementOrHash.elementID: 6397147488.96>
+                              Button, 0x10b2b8500, {{52.0, 385.0}, {24.0, 25.0}}, label: '獨奏：只聽這一軌（再按一次取消）', Focused <AX element pid: 7235, elementOrHash.elementID: 6397147520.97>
+                            Other, 0x10b2b8640, {{0.0, 428.0}, {150.0, 89.0}}, Focused <AX element pid: 7235, elementOrHash.elementID: 6397140768.60>
+                              TextField, 0x10b2b8140, {{6.0, 445.0}, {80.0, 25.0}}, label: '點這裡修改名稱', value: 伴奏 鼓, Focused <AX element pid: 7235, elementOrHash.elementID: 6397148032.98>
+                              Button, 0x10b2b8000, {{88.0, 445.0}, {29.0, 25.0}}, label: '🎹', Focused <AX element pid: 7235, elementOrHash.elementID: 6397148064.99>
+                              Button, 0x10b2b83c0, {{119.0, 445.0}, {24.0, 25.0}}, label: '更多', Focused <AX element pid: 7235, elementOrHash.elementID: 6397148096.100>
+                              Button, 0x10b2b8280, {{22.0, 475.0}, {24.0, 25.0}}, label: '按一下靜音', Focused <AX element pid: 7235, elementOrHash.elementID: 6397148160.101>
+                              Button, 0x10b2b88c0, {{52.0, 475.0}, {24.0, 25.0}}, label: '獨奏：只聽這一軌（再按一次取消）', Focused <AX element pid: 7235, elementOrHash.elementID: 6397148192.102>
+                            Other, 0x10b2b92c0, {{310.0, 101.0}, {2.0, 444.0}}, Focused <AX element pid: 7235, elementOrHash.elementID: 5246922080.41>
+                              Other, 0x10b396a80, {{304.0, 101.0}, {14.0, 9.0}}, Focused <AX element pid: 7235, elementOrHash.elementID: 5246922464.50>
+                            StaticText, 0x10b394a00, {{0.0, 17.0}, {39.0, 17.0}}, label: '小星星', value: 小星星, Focused <AX element pid: 7235, elementOrHash.elementID: 6397140896.61>
+                            Other, 0x10b3948c0, {{0.0, 6.0}, {133.0, 36.0}}, label: '音色', value: 平台鋼琴, Focused <AX element pid: 7235, elementOrHash.elementID: 6397140960.62>
+                              Other, 0x10b397200, {{0.0, 0.0}, {0.0, 0.0}}, Focused <AX element pid: 7235, elementOrHash.elementID: 6397140928.103>
+                            Other, 0x10b397980, {{0.0, 6.0}, {194.0, 36.0}}, label: '點、拖曳音符時會吸到這個格線上', Focused <AX element pid: 7235, elementOrHash.elementID: 5246916192.63>
+                              StaticText, 0x10b397e80, {{0.0, 17.0}, {24.0, 15.0}}, label: '格線', value: 格線, Focused <AX element pid: 7235, elementOrHash.elementID: 6397149120.104>
+                              Other, 0x10b397d40, {{0.0, 6.0}, {164.0, 36.0}}, label: '點、拖曳音符時會吸到這個格線上', value: 1/4 拍, Focused <AX element pid: 7235, elementOrHash.elementID: 5246916224.105>
+                            Other, 0x10b397c00, {{0.0, 14.0}, {163.0, 20.0}}, Focused <AX element pid: 7235, elementOrHash.elementID: 5246916256.64>
+                              StaticText, 0x10b397ac0, {{0.0, 17.0}, {24.0, 15.0}}, label: '寬度', value: 寬度, Focused <AX element pid: 7235, elementOrHash.elementID: 5246913472.106>
+                              Slider, 0x10b397840, {{0.0, 16.0}, {129.0, 16.0}}, label: '寬度', value: 64.00, Focused <AX element pid: 7235, elementOrHash.elementID: 5246916288.107>
+                            Button, 0x10b397700, {{0.0, 6.0}, {61.0, 36.0}}, label: '▶ 播放', Focused <AX element pid: 7235, elementOrHash.elementID: 6397140992.65>
+                            Button, 0x10b3975c0, {{0.0, 6.0}, {91.0, 36.0}}, label: '🎧 只播這軌', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141024.66>
+                            Button, 0x10b397480, {{0.0, 6.0}, {91.0, 36.0}}, label: '🔁 只播這段', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141056.67>
+                            Button, 0x10b397340, {{0.0, 6.0}, {62.0, 36.0}}, label: '⬚ 框選', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141088.68>
+                            Button, 0x10b396e40, {{0.0, 6.0}, {103.0, 36.0}}, label: '📍 跟著播放線', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141120.69>
+                            Button, 0x10b3970c0, {{0.0, 6.0}, {47.0, 36.0}}, label: '全選', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141184.70>
+                            Button, 0x10b396f80, {{0.0, 6.0}, {67.0, 36.0}}, label: '📋 複製', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141216.71>
+                            Button, 0x10b396d00, {{0.0, 6.0}, {68.0, 36.0}}, label: '📌 貼上', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141248.72>
+                            Button, 0x10b396bc0, {{0.0, 6.0}, {60.0, 36.0}}, label: '⧉ 重複', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141280.73>
+                            Button, 0x10b396940, {{65.0, 6.0}, {47.0, 36.0}}, label: '刪除', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141312.74>
+                            Button, 0x10b396800, {{119.0, 6.0}, {91.0, 36.0}}, label: '🎯 對齊拍子', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141344.75>
+                            Button, 0x10b3966c0, {{217.0, 6.0}, {50.0, 36.0}}, label: '♭ 降', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141376.76>
+                            Button, 0x10b394780, {{275.0, 6.0}, {50.0, 36.0}}, label: '♯ 升', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141408.77>
+                            Button, 0x10b396580, {{332.0, 6.0}, {86.0, 36.0}}, label: '〰 音高曲線', Focused, Disabled <AX element pid: 7235, elementOrHash.elementID: 6397141440.78>
+                            Button, 0x10b396440, {{425.0, 6.0}, {33.0, 36.0}}, label: '✕', Focused <AX element pid: 7235, elementOrHash.elementID: 6397141472.79>
+                Other, 0x10b396300, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 7086, elementOrHash.elementID: 4411742208.11>
+                  Other, 0x10b3961c0, {{460.0, 613.3}, {3.0, 7.0}} <AX element pid: 7086, elementOrHash.elementID: 4411762304.13>
+                Other, 0x10b396080, {{8.0, 645.0}, {399.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 7086, elementOrHash.elementID: 4411741184.12>
+                  Other, 0x10b395e00, {{401.3, 672.0}, {7.0, 3.0}} <AX element pid: 7086, elementOrHash.elementID: 4411761856.14>
+                Other, 0x10b395f40, {{433.0, 59.0}, {30.0, 560.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 7086, elementOrHash.elementID: 4411742208.11>
+                  Other, 0x10b395cc0, {{460.0, 613.3}, {3.0, 7.0}} <AX element pid: 7086, elementOrHash.elementID: 4411762304.13>
+                Other, 0x10b395b80, {{8.0, 645.0}, {399.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 7086, elementOrHash.elementID: 4411741184.12>
+                  Other, 0x10b395a40, {{401.3, 672.0}, {7.0, 3.0}} <AX element pid: 7086, elementOrHash.elementID: 4411761856.14>
+  Window, 0x10b394000, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 4409856512.16>
+    Other, 0x10b394140, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 4412045312.17>
+      Other, 0x10b394280, {{0.0, 0.0}, {466.0, 678.0}} <AX element pid: 7086, elementOrHash.elementID: 4412046336.18>
