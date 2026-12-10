@@ -493,7 +493,7 @@ body.ios .ios-hide { display: none !important; }
 @media (pointer: coarse) { .touch-only { display: inline-flex; } }
 body.ios .touch-only { display: inline-flex; }
 /* 手指操作：畫布不要讓瀏覽器自己捲動／縮放（App 自己處理一指捲動、兩指縮放） */
-.lane, #ruler, #secLane, #chordLane, #rollScroller canvas, #typingKeys, .auto-lane { touch-action: none; }
+.lane, #ruler, #secLane, #chordLane, #rollScroller canvas, #typingKeys, .auto-lane, .track .hdr { touch-action: none; }
 body.ios, body.ios * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 body.ios input, body.ios textarea, body.ios [contenteditable] { -webkit-user-select: text; user-select: text; }
 body.ios { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); overscroll-behavior: none; }
@@ -563,3 +563,70 @@ body.ios.docked .scroll-hint { display: none; }
 }
 body.ios .tk2.c:not(.blk) { box-shadow: inset 0 -4px 0 rgba(176,122,42,0.55); }
 body.ios.docked #toasts { bottom: calc(var(--dock-h, 0px) + 10px); top: auto; }
+
+/* ---------- 錄到哪一軌：選到哪條就錄哪條 ---------- */
+.rec-target { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #FFB3B5; padding: 3px 8px; border-radius: 999px; background: rgba(255,90,95,0.10); border: 1px solid rgba(255,90,95,0.35); margin-left: 2px; }
+.rec-target::before { content: '錄到 '; color: var(--dim); }
+.rec-target.none { color: var(--dim); background: transparent; border-color: rgba(255,255,255,0.08); }
+.rec-target.none::before { content: ''; }
+.rec-target:empty { display: none; }
+.track.rectarget .t-tag { box-shadow: 0 0 0 2px rgba(255,90,95,0.85); }
+.track.rectarget .hdr::after { content: ''; position: absolute; right: 8px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 6px rgba(255,90,95,0.8); }
+.hdr { position: sticky; }
+.hdr.hint-flash { animation: hintflash 0.9s ease 2; }
+@keyframes hintflash { 50% { background: rgba(255,90,95,0.18); } }
+
+/* ---------- iPad：長按音軌浮起來、拖曳換位置 ---------- */
+.track.lifted { position: relative; z-index: 20; }
+.track.lifted .hdr { background: #22252D; box-shadow: 0 10px 30px rgba(0,0,0,0.55), inset 3px 0 0 var(--tc, var(--accent)); transform: scale(1.02); transition: transform .12s; }
+.track.lifted.dragging { opacity: 0.92; }
+.track.drop-after { box-shadow: inset 0 -2px 0 var(--accent); }
+body.ios .t-grip { display: none; }
+body.ios .t-name { pointer-events: none; }
+
+/* ---------- iPad：音軌上的按鈕放大（手指好按） ---------- */
+body.ios .track { height: 114px; }
+body.ios { --hdr-w: 300px; }
+body.ios .hdr { gap: 10px; padding: 10px 12px 10px 12px; }
+body.ios .t-top button { min-height: 40px; min-width: 40px; }
+body.ios .t-bottom { padding-left: 0; gap: 6px; }
+body.ios .t-bottom button { height: 40px; min-height: 40px; font-size: 13px; }
+body.ios .btn-mute, body.ios .btn-solo { width: 40px; }
+body.ios .t-bottom select { height: 40px; min-height: 40px; font-size: 13px; }
+body.ios .t-vol { height: 40px; }
+body.ios .t-vol::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -9px; }
+
+/* ---------- 長按按鈕的說明泡泡 ---------- */
+.tipbubble { position: fixed; z-index: 95; max-width: 300px; background: #2A2D35; color: var(--text); font-size: 13px; line-height: 1.45; padding: 8px 11px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 10px 28px rgba(0,0,0,.5); pointer-events: none; }
+
+/* ---------- 提示裡的「↶ 復原」按鈕 ---------- */
+.toast { display: flex; align-items: center; gap: 12px; }
+.toast-undo { flex: none; height: 32px; min-height: 32px; padding: 0 12px; border-radius: 8px; background: rgba(242,179,91,0.14); border: 1px solid rgba(242,179,91,0.45); color: var(--accent); font-weight: 600; pointer-events: auto; }
+#toasts { pointer-events: none; }
+#toasts .toast { pointer-events: auto; }
+
+/* ---------- 預備拍數完：錄音中 ---------- */
+#countdown.cd-go { font-size: 34px; font-family: var(--font); color: #fff; background: var(--rec); padding: 10px 22px; border-radius: 999px; text-shadow: none; }
+
+/* ---------- iPad 分割畫面太窄 ---------- */
+body.ios.too-narrow > * { visibility: hidden; }
+body.ios.too-narrow::after { content: '畫面太窄了\A請把「AI 編曲工作室」拉寬一點（至少一半以上的螢幕）'; white-space: pre-line; visibility: visible; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; font-size: 18px; line-height: 1.7; color: var(--text); background: var(--bg, #0E0F12); z-index: 999; }
+body.ios .t-edit { display: none; }
+/* iPad 上方工具列放不下：節拍器、最後修飾只留圖示（長按可以看說明），「已儲存」字樣藏起來 */
+body.ios #masterLabel, body.ios #saveState { display: none; }
+body.ios #btnMetro { font-size: 0; gap: 0; padding: 0 10px; }
+body.ios #btnMaster { padding: 0 10px; }
+body.ios .rec-target { max-width: 110px; }
+/* 視窗不夠寬（筆電）：上方工具列改精簡，節拍器、最後修飾只留圖示（滑鼠移上去有說明） */
+@media (max-width: 1520px) {
+  #masterLabel { display: none; }
+  #btnMetro { font-size: 0; gap: 0; padding: 0 10px; }
+  #btnMaster { padding: 0 10px; }
+  #topbar { gap: 10px; }
+  .rec-target { max-width: 96px; }
+  #saveState { font-size: 0; }
+}
+@media (max-width: 1360px) {
+  #topbar .app-name { display: none; }
+  .lcd-lbl { display: none; }
+}

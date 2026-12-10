@@ -2,7 +2,7 @@
 // 用滑鼠時這些都不會觸發，電腦版不受影響。
 
 export const isTouch = (e) => e && e.pointerType === 'touch';
-export const gesture = { on: false };
+export const gesture = { on: false, lpFired: false };
 
 // 一指在空白處：拖動＝捲動畫面，沒拖動就放開＝點一下（onTap）
 export function touchPan(e, el, scroller, onTap) {
@@ -22,7 +22,7 @@ export function touchPan(e, el, scroller, onTap) {
     el.removeEventListener('pointermove', move);
     el.removeEventListener('pointerup', up);
     el.removeEventListener('pointercancel', up);
-    if (!moved && !gesture.on && ev.type === 'pointerup') onTap?.();
+    if (!moved && !gesture.on && !gesture.lpFired && ev.type === 'pointerup') onTap?.();
   };
   el.addEventListener('pointermove', move);
   el.addEventListener('pointerup', up);
@@ -62,7 +62,7 @@ export function touchSurface(scroller, { zoom, cancel } = {}) {
     }
   }, true);
   const end = (e) => {
-    if (!pts.has(e.pointerId)) return;
+    if (!e.isTrusted || !pts.has(e.pointerId)) return;   // 程式自己送出的「放開」（取消第一指）不算
     pts.delete(e.pointerId);
     if (gesture.on) {
       e.stopPropagation();
@@ -74,16 +74,40 @@ export function touchSurface(scroller, { zoom, cancel } = {}) {
   scroller.addEventListener('pointercancel', end, true);
 }
 
-// 長按＝右鍵選單（iPad 沒有右鍵）
+// 長按＝右鍵選單（iPad 沒有右鍵）；長按按鈕＝顯示這個按鈕的說明（iPad 沒有滑鼠移過去的提示）
+let tipEl = null;
+function showTip(el) {
+  hideTip();
+  const text = el.getAttribute('title') || el.getAttribute('aria-label');
+  if (!text) return false;
+  tipEl = document.createElement('div');
+  tipEl.className = 'tipbubble';
+  tipEl.textContent = text;
+  document.body.appendChild(tipEl);
+  const r = el.getBoundingClientRect(), w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  let x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+  let y = r.top - h - 8; if (y < 8) y = r.bottom + 8;
+  tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px';
+  setTimeout(hideTip, 3500);
+  return true;
+}
+function hideTip() { tipEl?.remove(); tipEl = null; }
 export function enableLongPress() {
   let timer = 0, start = null;
   document.addEventListener('pointerdown', (e) => {
+    gesture.lpFired = false;
+    hideTip();
     if (!isTouch(e)) return;
-    start = { x: e.clientX, y: e.clientY, target: e.target };
+    const ctl = e.target.closest?.('button, select, input[type=range], .tbtn');
+    // 自己處理長按的地方（音軌名稱區）；裡面的按鈕還是可以長按看說明
+    if (!ctl && e.target.closest?.('[data-own-longpress]')) return;
+    start = { x: e.clientX, y: e.clientY, target: e.target, ctl };
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (!start || gesture.on) return;
+      if (start.ctl) { if (showTip(start.ctl)) { gesture.lpFired = true; gesture.lpAt = Date.now(); } start = null; return; }
       const ev = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: start.x, clientY: start.y });
+      gesture.lpFired = true; gesture.lpAt = Date.now();
       start.target.dispatchEvent(ev);
       navigator.vibrate?.(10);
       window.studioNative?.haptic?.();
@@ -94,4 +118,8 @@ export function enableLongPress() {
   const stop = () => { clearTimeout(timer); start = null; };
   document.addEventListener('pointerup', stop, true);
   document.addEventListener('pointercancel', stop, true);
+  // 長按看完說明（或叫出選單）之後放開，不要順便按到那個按鈕
+  document.addEventListener('click', (e) => {
+    if (gesture.lpFired && Date.now() - (gesture.lpAt || 0) < 3000) { e.stopPropagation(); e.preventDefault(); gesture.lpFired = false; }
+  }, true);
 }

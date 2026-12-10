@@ -34,6 +34,19 @@ final class SmokeTests: XCTestCase {
         if close.exists { close.tap(); sleep(2) }
         shot(app, "03-音軌")
 
+        // iPad 的習慣：長按音軌名稱 → 跳出選單（有「改名」）
+        let name = web.textFields["小星星"].firstMatch
+        if name.waitForExistence(timeout: 5) {
+            name.press(forDuration: 0.9)
+            sleep(1)
+            let rename = web.buttons.matching(NSPredicate(format: "label CONTAINS '改名'")).firstMatch
+            shot(app, "07-長按音軌選單")
+            XCTAssertTrue(rename.waitForExistence(timeout: 3), "長按音軌沒有跳出選單")
+            // 點空白處關掉選單
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.95)).tap()
+            sleep(1)
+        }
+
         let piano = web.buttons.matching(NSPredicate(format: "label CONTAINS '觸控鋼琴'")).firstMatch
         if piano.waitForExistence(timeout: 5) {
             piano.tap(); sleep(2); shot(app, "04-觸控鋼琴")

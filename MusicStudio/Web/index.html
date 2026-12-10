@@ -7,7 +7,7 @@
 <title>AI 編曲工作室</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css?v=2.6.2">
+<link rel="stylesheet" href="/static/style.css?v=2.7">
 </head>
 <body>
 <header id="topbar">
@@ -26,7 +26,8 @@
   <div class="group transport">
     <button class="icon ghost tbtn" id="btnHome" title="回到開頭（Home）"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20 9 12l10-8v16Z"></path><path d="M5 19V5"></path></svg></button>
     <button class="tbtn play" id="btnPlay" title="播放／停止（空白鍵）"></button>
-    <button class="tbtn rec" id="btnRec" title="錄音（R）"><span class="rec-dot"></span></button>
+    <button class="tbtn rec" id="btnRec" title="錄音（R）：錄到選取的那一軌"><span class="rec-dot"></span></button>
+    <span id="recTarget" class="rec-target" title="按錄音鍵會錄到這一軌。點一下別的音軌就換成錄那一軌"></span>
   </div>
 
   <div class="lcd">
@@ -120,7 +121,7 @@
     <button id="selDup">⧉ 複製</button>
     <button id="selDelete" class="danger-btn">❌ 刪除</button>
     <button id="selClear">取消選取</button>
-    <span class="muted small">Shift＋點 選一整串、Ctrl＋點 加選或取消；拖曳任何一段錄音或音符，選取的音軌會一起左右移動</span>
+    <span class="muted small" id="selBarHint">Shift＋點 選一整串、Ctrl＋點 加選或取消；拖曳任何一段錄音或音符，選取的音軌會一起左右移動</span>
   </div>
 
 
@@ -192,7 +193,7 @@
 <div id="settingsModal" class="overlay" hidden>
   <div class="modal">
     <h2>設定</h2>
-    <section>
+    <section class="ios-hide">
       <h3>🎙 錄音輸入</h3>
       <div class="field">
         <select id="setAudioIn"></select>
@@ -200,7 +201,11 @@
       </div>
       <p class="muted small">電鋼琴如果能透過 USB 傳聲音，也會出現在這個清單裡。</p>
     </section>
-    <section>
+    <section class="ios-only">
+      <h3>🎹 USB／藍牙鋼琴</h3>
+      <p class="muted small">USB 線接上的電鋼琴會自動連線，不用設定。藍牙鋼琴請按上方的「🎹 藍牙鋼琴」配對一次，之後打開鋼琴就會自動連上。</p>
+    </section>
+    <section class="ios-hide">
       <h3>🎹 USB 鍵盤（MIDI）</h3>
       <div class="field">
         <select id="setMidiIn"></select>
@@ -208,7 +213,7 @@
       </div>
       <p id="setMidiStatus" class="muted small"></p>
     </section>
-    <section>
+    <section class="ios-hide">
       <h3>⏱ 錄音延遲補償</h3>
       <div class="field">
         <input type="number" id="setLatency" min="0" max="500" step="1"> 毫秒
@@ -216,7 +221,7 @@
       </div>
       <p class="muted small">自動校正時：<b>拿掉耳機</b>、把音量開到中等、麥克風靠近喇叭，保持安靜約 4 秒。<br>校正後，錄下來的聲音會自動和節拍、其他音軌對齊。</p>
     </section>
-    <section>
+    <section class="ios-hide">
       <h3>✨ AI（Gemini）</h3>
       <div class="field"><label>API key</label><input type="password" id="setApiKey" placeholder="貼上你的 Gemini API key" style="flex:1"></div>
       <div class="field"><label>模型</label><input type="text" id="setModel" style="flex:1"><button id="setApiTest">測試</button></div>
@@ -464,7 +469,7 @@
 <div id="toasts"></div>
 <div id="busy" class="overlay" hidden><div class="spinner"></div><p id="busyText"></p></div>
 
-<script src="/static/js/ios-shim.js?v=2.6.2"></script>
-<script type="module" src="/static/js/main.js?v=2.6.2"></script>
+<script src="/static/js/ios-shim.js?v=2.7"></script>
+<script type="module" src="/static/js/main.js?v=2.7"></script>
 </body>
 </html>

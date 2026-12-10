@@ -1,12 +1,12 @@
-import { Engine, INSTRUMENTS, INST_BY_NAME, computePeaks, encodeWav, isDrumKit } from './engine.js?v=2.6.2';
-import { generateDrums, previewLanes, DRUM_STYLES, DRUM_KITS, melodyBars } from './drummer.js?v=2.6.2';
-import { PianoRoll } from './pianoroll.js?v=2.6.2';
-import { quantizeNotes, parseGrid, GRID_OPTIONS } from './quantize.js?v=2.6.2';
-import { rankKeys, harmonize, arrangeV2, chordFit, suggestChords, keyLabel } from './arranger.js?v=2.6.2';
-import { touchSurface, touchPan, enableLongPress } from './touch.js?v=2.6.2';
+import { Engine, INSTRUMENTS, INST_BY_NAME, computePeaks, encodeWav, isDrumKit } from './engine.js?v=2.7';
+import { generateDrums, previewLanes, DRUM_STYLES, DRUM_KITS, melodyBars } from './drummer.js?v=2.7';
+import { PianoRoll } from './pianoroll.js?v=2.7';
+import { quantizeNotes, parseGrid, GRID_OPTIONS } from './quantize.js?v=2.7';
+import { rankKeys, harmonize, arrangeV2, chordFit, suggestChords, keyLabel } from './arranger.js?v=2.7';
+import { touchSurface, touchPan, enableLongPress, gesture } from './touch.js?v=2.7';
 const IS_IOS = !!window.STUDIO_IOS;
-import { FX_DEFAULT, TRACK_PRESETS, MASTER_MODES, suggestPreset, createReverb, buildTrackChain, buildMaster, clipFadeNode, scheduleAuto, autoValueAt, arpeggiate, ARP_MODES, ARP_RATES } from './mix.js?v=2.6.2';
-import { parseChord, voiceChord, detectKey, keyName, keySymbol, diatonicChords, quickHarmonize, arrange, STYLES, PART_LABEL, NOTE_NAMES } from './music.js?v=2.6.2';
+import { FX_DEFAULT, TRACK_PRESETS, MASTER_MODES, suggestPreset, createReverb, buildTrackChain, buildMaster, clipFadeNode, scheduleAuto, autoValueAt, arpeggiate, ARP_MODES, ARP_RATES } from './mix.js?v=2.7';
+import { parseChord, voiceChord, detectKey, keyName, keySymbol, diatonicChords, quickHarmonize, arrange, STYLES, PART_LABEL, NOTE_NAMES } from './music.js?v=2.7';
 
 const $ = (id) => document.getElementById(id);
 const engine = new Engine();
@@ -20,6 +20,35 @@ async function wakeAudio() {
 // 手指一碰到畫面（或按鍵）就順便叫醒聲音：iOS 只在使用者手勢的當下允許開始出聲
 for (const ev of ['pointerdown', 'touchend', 'keydown']) document.addEventListener(ev, () => engine.unlock(), { capture: true, passive: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) engine.unlock(); });
+// 兩指點一下＝復原、三指點一下＝重做（跟 Procreate 等 iPad App 一樣）；彈觸控鋼琴時不算
+{
+  const pts = new Map(); let maxN = 0, t0 = 0, bad = false;
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch') return;
+    if (!pts.size) { maxN = 0; t0 = performance.now(); bad = false; }
+    if (e.target.closest?.('#typingPanel, input, select, .modal, .menu')) bad = true;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    maxN = Math.max(maxN, pts.size);
+  }, true);
+  document.addEventListener('pointermove', (e) => {
+    const p = pts.get(e.pointerId);
+    if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 14) bad = true;
+  }, true);
+  const end = (e) => {
+    if (!e.isTrusted || !pts.delete(e.pointerId) || pts.size) return;
+    if (bad || e.type === 'pointercancel' || performance.now() - t0 > 350 || S.recording) return;
+    if (maxN === 2 && S.undo.length) { undo(); toast('↶ 已復原（兩指點一下）', '', 1300); }
+    else if (maxN === 3 && S.redo.length) { redo(); toast('↷ 已重做（三指點一下）', '', 1300); }
+  };
+  document.addEventListener('pointerup', end, true);
+  document.addEventListener('pointercancel', end, true);
+}
+// Apple Pencil：第一次用筆就切換成「筆畫音符、手指移動畫面」
+document.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'pen' || S.penSeen) return;
+  S.penSeen = true;
+  toast('偵測到 Apple Pencil：之後在音符編輯器裡用筆新增、拖曳音符；手指只用來移動和縮放畫面，不會誤加音符。', 'ok', 7000);
+}, true);
 const S = {
   projects: [], pid: null, proj: null, settings: {},
   pxSec: 60, playhead: 0,
@@ -31,7 +60,7 @@ const S = {
   saveTimer: 0, dirty: false,
   sched: null, dragInfo: null, hpShown: false, selClip: null,
 };
-const LANE_H = 89, ROW_H = 90, RULER_H = 30, META_H = 27;
+const LANE_H = IS_IOS ? 113 : 89, ROW_H = IS_IOS ? 114 : 90, RULER_H = 30, META_H = 27;   // iPad 的音軌高一點：按鈕要給手指按
 const TRACK_COLORS = ['#5CC8F0', '#A98BF5', '#F2B35B', '#5DD39E', '#FF7A90', '#8FB3FF', '#E3CF6E'];
 // 舊版的顏色 → 新版的顏色（v2.3 換新介面）
 const OLD_COLORS = { '#5aa0e6': '#5CC8F0', '#c78be8': '#A98BF5', '#e8a54b': '#F2B35B', '#6cc49a': '#5DD39E', '#e57d8c': '#FF7A90', '#8fb3ff': '#8FB3FF', '#d9c36a': '#E3CF6E' };
@@ -106,10 +135,47 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const modeSound = () => (S.settings.metro_mode || 'both') !== 'visual';
 const modeVisual = () => (S.settings.metro_mode || 'both') !== 'sound';
 
+// iPad 上把電腦用語換成觸控用語（提示、說明文字都會經過這裡）
+const IOS_TEXT = [
+  [/按 Delete（或按右鍵）就會刪除/g, '長按它選「刪除」'],
+  [/（(?:按\s*)?(?:Ctrl|Shift|Home|空白鍵|Delete|Enter)[^）]*）/g, ''],
+  [/（[ERS]）/g, ''],
+  [/按\s*Ctrl\s*\+\s*Z/g, '按 ↶'], [/Ctrl\s*\+\s*Z/g, '↶'],
+  [/Shift\s*\+\s*拖曳框選/g, '「⬚ 框選」模式拖曳'], [/・Shift\+拖曳框選/g, '・用「⬚ 框選」選好幾個'],
+  [/雙擊刪除/g, '長按可以刪除'], [/在點上按右鍵刪除/g, '長按點可以刪除'], [/按右鍵/g, '長按'], [/右鍵/g, '長按'],
+  [/用滑鼠點/g, '用手指點'], [/滑鼠也可以直接點琴鍵。/g, ''],
+];
+function iosText(s) {
+  if (!IS_IOS || !s) return s;
+  for (const [a, b] of IOS_TEXT) s = s.replace(a, b);
+  return s;
+}
+function iosFixDom(root) {
+  if (!IS_IOS || !root) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) { const v = iosText(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+  root.querySelectorAll?.('[title]').forEach(el => { const v = iosText(el.title); if (v !== el.title) el.title = v; });
+}
+// 提示訊息：提到「復原」的，直接附一個「↶ 復原」按鈕（只在這之後沒有別的修改時才有效）
 function toast(msg, type = '', ms = 4200) {
   const el = document.createElement('div');
   el.className = 'toast ' + type;
-  el.textContent = msg;
+  const canUndo = /Ctrl\+Z|↶ 復原/.test(msg) && S.undo?.length;
+  const span = document.createElement('span');
+  span.textContent = iosText(msg);
+  el.appendChild(span);
+  if (canUndo) {
+    const depth = S.undo.length;
+    const b = document.createElement('button');
+    b.className = 'toast-undo'; b.textContent = '↶ 復原';
+    b.onclick = () => {
+      el.remove();
+      if (S.undo.length === depth) undo();
+      else toast('這之後又有新的修改了，請用上方的 ↶ 一步一步復原。', '', 4000);
+    };
+    el.appendChild(b);
+    ms = Math.max(ms, 6000);
+  }
   $('toasts').appendChild(el);
   setTimeout(() => el.remove(), ms);
 }
@@ -307,7 +373,9 @@ function addTrack(t, afterId = null) {
     const i = S.proj.tracks.findIndex(x => x.id === afterId);
     S.proj.tracks.splice(i + 1, 0, track);
   } else S.proj.tracks.push(track);
-  selectOnly(track.id, false);
+  // 伴奏、鼓手這種自動產生的音軌不搶走選取：才不會按錄音時錄到伴奏軌去
+  const auto = track.source === 'ai' || track.source === 'drummer';
+  if (!auto || !getTrack(S.selectedId)) selectOnly(track.id, false);
   commit();
   renderAll();
   return track;
@@ -337,6 +405,35 @@ function renderAll() {
   if (S.editorId) openEditor(S.editorId, false);
 }
 
+// ------------------------------------------------------------ 錄到哪一軌：選到哪條就錄哪條（不用再按紅點）
+const canRecInto = (t) => !!t && (t.type === 'audio' ? t.source === 'mic' : t.type === 'midi');
+function recTarget() {
+  if (!S.proj) return null;
+  const sel = S.selIds.has(S.selectedId) ? getTrack(S.selectedId) : null;
+  if (canRecInto(sel)) return sel;
+  const recs = S.proj.tracks.filter(canRecInto);
+  return recs.length === 1 ? recs[0] : null;   // 只有一條可以錄的音軌：直接錄那一條
+}
+// 依照目前的選取，決定「準備錄音」的是哪一軌（錄音中不換）
+function syncArm() {
+  if (!S.proj) return;
+  if (S.recording) { document.querySelectorAll('.track').forEach(r => r.classList.toggle('rectarget', r.dataset.id === S.armedId)); return; }
+  const t = recTarget();
+  const id = t?.id ?? null;
+  if (S.armedId !== id) {
+    if (S.input) { S.input.close(); S.input = null; cancelAnimationFrame(S.meterRaf); }
+    S.armedId = id;
+  }
+  if (TYPING.on && t?.type === 'midi' && TYPING.trackId !== t.id) { TYPING.trackId = t.id; renderTyping(); }
+  const el = $('recTarget');
+  if (el) {
+    el.textContent = t ? t.name : (S.proj.tracks.length ? '未選音軌' : '');
+    el.classList.toggle('none', !t);
+    el.style.setProperty('--tc', t?.color || 'transparent');
+  }
+  document.querySelectorAll('.track').forEach(r => r.classList.toggle('rectarget', r.dataset.id === id));
+}
+
 function renderTracks() {
   const rows = $('trackRows');
   rows.innerHTML = '';
@@ -357,7 +454,7 @@ function renderTracks() {
         ? `<button class="btn-drummer" title="調整鼓手的風格、複雜度、力度">${IC.sliders} 調整鼓手</button>`
         : `<select class="t-inst" title="音色">${instOptions(t.instrument)}</select>`;
     row.innerHTML = `
-      <div class="hdr" title="點一下選取；按住拖曳可以框選好幾軌；要換位置請拖左邊的 ⠿" style="--tc:${t.color}">
+      <div class="hdr" data-own-longpress title="點一下選取；按住拖曳可以框選好幾軌；要換位置請拖左邊的 ⠿" style="--tc:${t.color}">
         <div class="t-top">
           <span class="t-grip" title="按住這裡上下拖曳換位置">${IC.grip}</span>
           <span class="t-tag" title="${esc(trackIcon(t))}">${trackTag(t)}</span>
@@ -368,7 +465,6 @@ function renderTracks() {
           <button class="icon btn-menu" title="更多">${IC.more}</button>
         </div>
         <div class="t-bottom">
-          ${canRec ? `<button class="btn-arm ${armed ? 'on' : ''}" title="準備錄音（選好之後按上方的錄音鍵）"><span class="arm-dot"></span></button>` : ''}
           <button class="btn-mute ${t.mute ? 'on' : ''}" title="${t.mute ? '目前靜音，按一下恢復聲音' : '按一下靜音'}">${t.mute ? IC.muted : IC.speaker}</button>
           <button class="btn-solo ${t.solo ? 'on' : ''}" title="獨奏：只聽這一軌（再按一次取消）">${IC.phones}</button>
           <input type="range" class="t-vol" min="0" max="1.5" step="0.01" value="${t.volume}" title="音量" style="--v:${Math.round(t.volume / 1.5 * 100)}%">
@@ -393,7 +489,6 @@ function renderTracks() {
     q('.btn-drummer')?.addEventListener('click', () => openDrummer(t));
     q('.btn-fx').onclick = (e) => openFx(t, e);
     q('.t-vol').onchange = () => commit();
-    q('.btn-arm')?.addEventListener('click', () => toggleArm(t));
     q('.btn-convert')?.addEventListener('click', () => openConvert(t));
     q('.t-inst')?.addEventListener('change', (e) => {
       t.instrument = e.target.value; t.program = INST_BY_NAME[t.instrument].program;
@@ -403,6 +498,7 @@ function renderTracks() {
     setupHeaderDrag(row, t);
     setupLane(q('.lane'), t);
   }
+  syncArm();
   renderSelBar();
 }
 
@@ -462,6 +558,7 @@ function refreshSelection() {
     r.classList.toggle('selected', s);
     r.classList.toggle('multi', s && multi);
   });
+  syncArm();
   renderSelBar();
 }
 function renderSelBar() {
@@ -474,7 +571,7 @@ $('selMute').onclick = () => { const g = selTracks(); const v = !g.every(t => t.
 $('selSolo').onclick = () => { const g = selTracks(); const v = !g.every(t => t.solo); g.forEach(t => t.solo = v); commit(); applyMix(); renderTracks(); layout(); };
 $('selDelete').onclick = () => deleteTracks(selTracks());
 $('selDup').onclick = () => duplicateTracks(selTracks());
-$('selClear').onclick = () => selectOnly(null);
+$('selClear').onclick = () => { S.multiPick = false; selectOnly(null); };
 $('selAll').onclick = () => selectAllTracks();
 
 // 清空內容：音符或錄音全部清掉，軌道本身（名稱、樂器、聲音設定、音量）留著，可以直接重錄
@@ -505,14 +602,16 @@ async function deleteTracks(list, ask = true) {
   if (ids.has(S.armedId)) disarm();
   if (ids.has(S.editorId)) closeEditor();
   S.proj.tracks = S.proj.tracks.filter(t => !ids.has(t.id));
-  S.selIds = new Set();
+  S.selIds = new Set(); S.multiPick = false;
   commit(); renderAll();
+  toast(list.length === 1 ? `已刪除「${list[0].name}」（Ctrl+Z 可以復原）` : `已刪除 ${list.length} 軌（Ctrl+Z 可以復原）`, 'ok', 6000);
 }
 
 const inGroupDup = (t) => S.selIds.has(t.id) && S.selIds.size > 1;
 function trackMenu(t, e) {
   const r = (e.currentTarget || e.target).getBoundingClientRect();
   const items = [];
+  items.push({ label: '✏️ 改名', action: () => renameTrack(t) });
   if (t.source === 'drummer') items.push({ label: '🥁 調整鼓手（風格、複雜度、力度）', action: () => openDrummer(t) });
   if (t.type === 'midi') {
     items.push({ label: '✏️ 編輯音符（E）', action: () => openEditor(t.id) });
@@ -526,12 +625,29 @@ function trackMenu(t, e) {
   items.push({ label: `📈 畫音量變化${t.auto?.vol?.length ? '（已設定）' : ''}`, action: () => startAuto(t, 'vol') });
   items.push({ label: `↔ 畫左右變化${t.auto?.pan?.length ? '（已設定）' : ''}`, action: () => startAuto(t, 'pan') });
   items.push({ label: inGroupDup(t) ? `⧉ 複製選取的 ${S.selIds.size} 軌` : '⧉ 複製這一軌', action: () => duplicateTracks(inGroupDup(t) ? selTracks() : [t]) });
+  items.push({ label: inGroupDup(t) ? `📋 複製選取的 ${S.selIds.size} 軌（可以貼到別首歌）` : '📋 複製（可以貼到別首歌）', action: () => {
+    S.trackClipboard = JSON.parse(JSON.stringify(inGroupDup(t) ? selTracks() : [t]));
+    toast(`已複製 ${S.trackClipboard.length} 軌。到要放的歌裡長按任何一軌（或空白處），選「貼上音軌」`, 'ok', 5000);
+  } });
+  if (S.trackClipboard?.length) items.push({ label: `📌 貼上音軌（${S.trackClipboard.length} 軌，放在最下面）`, action: () => pasteTracks() });
+  if (S.multiPick || S.selIds.size > 1) items.push({ label: '☐ 結束多選', action: () => { S.multiPick = false; selectOnly(t.id); } });
+  else items.push({ label: '☑ 一起選取好幾軌（多選）', action: () => {
+    S.multiPick = true; selectOnly(t.id);
+    toast('多選：點其他音軌就會加選或取消。選好後可以在下方一起刪除、複製；按「取消選取」結束。', 'ok', 6000);
+  } });
   items.push({ label: '⬆ 往上移', action: () => moveTrack(t, -1) });
   items.push({ label: '⬇ 往下移', action: () => moveTrack(t, 1) });
   const inGroup = S.selIds.has(t.id) && S.selIds.size > 1;
   items.push({ label: inGroup ? `❌ 刪除選取的 ${S.selIds.size} 軌` : '❌ 刪除音軌', danger: true,
     action: () => deleteTracks(inGroup ? selTracks() : [t]) });
   showMenu(r.left, r.bottom + 4, items);
+}
+async function renameTrack(t) {
+  const n = await dialog('這一軌要叫什麼名字？', { input: t.name });
+  if (n == null || !n.trim()) return;
+  t.name = n.trim().slice(0, 40);
+  commit(); renderTracks(); layout();
+  if (S.editorId === t.id) $('edTitle').textContent = t.name;
 }
 function duplicateTracks(list) {
   if (!list.length) return;
@@ -575,7 +691,7 @@ function setupHeaderDrag(row, t) {
     if (e.ctrlKey || e.metaKey) { toggleSel(t.id); return; }
     if (!e.target.closest('.t-grip') && isDoubleClick(e, t.id)) { openTrackEditor(t); return; }
     // 觸控：拖動＝上下捲動，點一下＝選取
-    if (e.pointerType === 'touch' && !e.target.closest('.t-grip')) { touchPan(e, hdr, $('arrange'), () => selectOnly(t.id)); return; }
+    if (e.pointerType === 'touch') { touchHeader(e, row, t, hdr); return; }
     // 名稱區塊的空白處：點一下選取，拖曳就框選多軌（像檔案總管）；換位置用左邊的 ⠿
     if (!e.target.closest('.t-grip')) { startBoxSelect(e, t.id); return; }
     if (!S.selIds.has(t.id)) selectOnly(t.id);
@@ -609,6 +725,85 @@ function setupHeaderDrag(row, t) {
       commit(); renderAll();
     };
   });
+}
+
+// 音軌下面的空白處長按（右鍵）：貼上音軌、新增音軌
+$('arrange').addEventListener('contextmenu', (e) => {
+  if (e.defaultPrevented || e.target.closest('.track, .menu, #ruler, .ruler-row, .meta-row')) return;
+  e.preventDefault();
+  const items = [];
+  if (S.trackClipboard?.length) items.push({ label: `📌 貼上音軌（${S.trackClipboard.length} 軌）`, action: () => pasteTracks() });
+  items.push({ label: '✏️ 新增空白音符軌', action: () => $('addBlank').click() });
+  items.push({ label: '🥁 自動鼓手', action: () => $('addDrummer')?.click() });
+  showMenu(e.clientX, e.clientY + 4, items);
+});
+// iPad 的習慣：點一下＝選取；按住半秒（音軌浮起來）放開＝選單；浮起來後上下拖＝換位置；一開始就拖＝捲動畫面
+function touchHeader(e, row, t, hdr) {
+  const sc = $('arrange');
+  const x0 = e.clientX, y0 = e.clientY, sl = sc.scrollLeft, st = sc.scrollTop;
+  let mode = 'wait', target = -1, lastY = y0, scrollAcc = 0;
+  hdr.setPointerCapture?.(e.pointerId);
+  const rows = () => [...document.querySelectorAll('.track')];
+  const timer = setTimeout(() => {
+    if (mode !== 'wait' || gesture.on) return;
+    mode = 'lift';
+    if (!S.selIds.has(t.id)) selectOnly(t.id);
+    row.classList.add('lifted');
+    window.studioNative?.haptic?.(); navigator.vibrate?.(10);
+  }, 450);
+  const cleanup = () => {
+    clearTimeout(timer);
+    hdr.removeEventListener('pointermove', move);
+    hdr.removeEventListener('pointerup', up);
+    hdr.removeEventListener('pointercancel', up);
+    rows().forEach(r => { r.classList.remove('drop-before', 'drop-after', 'dragging', 'lifted'); r.style.transform = ''; });
+  };
+  const move = (ev) => {
+    if (ev.pointerId !== e.pointerId) return;
+    if (gesture.on) { if (mode !== 'pan') { mode = 'cancel'; cleanup(); } return; }
+    const dx = ev.clientX - x0, dy = ev.clientY - y0;
+    if (mode === 'wait') {
+      if (Math.hypot(dx, dy) < 8) return;
+      clearTimeout(timer); mode = 'pan';
+    }
+    if (mode === 'pan') { sc.scrollLeft = sl - dx; sc.scrollTop = st - dy; return; }
+    if (mode === 'lift' && Math.abs(dy) > 6) { mode = 'drag'; row.classList.add('dragging'); }
+    if (mode !== 'drag') return;
+    // 手指靠近上下邊緣：自動捲動
+    const ar = sc.getBoundingClientRect();
+    const edge = ev.clientY < ar.top + 50 ? -8 : ev.clientY > ar.bottom - 50 ? 8 : 0;
+    if (edge) { const b = sc.scrollTop; sc.scrollTop += edge; scrollAcc += sc.scrollTop - b; }
+    row.style.transform = `translateY(${dy + scrollAcc}px)`;
+    lastY = ev.clientY;
+    const list = rows();
+    list.forEach(r => r.classList.remove('drop-before', 'drop-after'));
+    target = list.length;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i] === row) continue;
+      const rc = list[i].getBoundingClientRect();
+      if (ev.clientY < rc.top + rc.height / 2) { target = i; break; }
+    }
+    if (target < list.length) list[target].classList.add('drop-before');
+    else list[list.length - 1]?.classList.add('drop-after');
+  };
+  const up = (ev) => {
+    if (ev.pointerId !== e.pointerId) return;
+    const m = mode;
+    cleanup();
+    if (ev.type !== 'pointerup' || gesture.on) return;
+    if (m === 'wait') { S.multiPick ? toggleSel(t.id) : selectOnly(t.id); return; }
+    if (m === 'lift') { trackMenu(t, { currentTarget: hdr }); return; }
+    if (m === 'drag' && target >= 0) {
+      const a = S.proj.tracks, from = a.indexOf(t);
+      const to = target > from ? target - 1 : target;
+      if (to === from || to < 0) return;
+      a.splice(from, 1); a.splice(to, 0, t);
+      commit(); renderAll();
+    }
+  };
+  hdr.addEventListener('pointermove', move);
+  hdr.addEventListener('pointerup', up);
+  hdr.addEventListener('pointercancel', up);
 }
 
 // ------------------------------------------------------------ 音軌上的操作：拖播放線、拖錄音／音符、框選
@@ -649,7 +844,13 @@ function lowestBeat() { return S.settings.count_in ? -bpb() : 0; }
 
 function setupLane(lane, t) {
 
-  lane.addEventListener('contextmenu', (e) => { if (S.autoView?.trackId === t.id) { e.preventDefault(); autoPointer(lane, t, e); } });
+  lane.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    if (S.recording) return;
+    // 畫音量／左右變化時：長按（右鍵）點＝刪掉那個點
+    if (S.autoView) { if (S.autoView.trackId === t.id) autoPointer(lane, t, e, true); return; }
+    laneMenu(lane, t, e);
+  });
   lane.addEventListener('pointermove', (e) => {
     if (e.buttons) return;
     const r = lane.getBoundingClientRect();
@@ -750,7 +951,7 @@ function setupLane(lane, t) {
         lane.style.cursor = '';
         S.dragInfo = null;
         if (moved) { commit(); layout(); }
-        else setPlayhead(sec, { follow: false });
+        else if (!gesture.lpFired) setPlayhead(sec, { follow: false });
       };
       return;
     }
@@ -811,10 +1012,42 @@ function handleDrag(lane, t, hd, e) {
     S.repeatGhost = null;
     if (n > 0) {
       if (t.type === 'audio') t.clips.push(...copies(n)); else t.notes.push(...copies(n));
-      commit(); toast(`已重複 ${n} 次。不要的那段，點一下按 Delete 就能刪掉（或按 Ctrl+Z 復原）。`, 'ok', 5000);
+      commit(); toast(IS_IOS ? `已重複 ${n} 次。不要的那段，長按它選「刪除這一段」（或按 ↶ 復原）。` : `已重複 ${n} 次。不要的那段，點一下按 Delete 就能刪掉（或按 Ctrl+Z 復原）。`, 'ok', 5000);
     }
     layout();
   };
+}
+
+// 音軌上長按（右鍵）：點在錄音片段上＝這一段的選單；其他地方＝這一軌的選單
+function laneMenu(lane, t, e) {
+  const r = lane.getBoundingClientRect();
+  const sec = SEC(e.clientX - r.left);
+  const hit = clipAt(t, sec);
+  if (!hit) {
+    if (!S.selIds.has(t.id)) selectOnly(t.id);
+    trackMenu(t, { currentTarget: { getBoundingClientRect: () => ({ left: e.clientX, bottom: e.clientY, top: e.clientY }) } });
+    return;
+  }
+  const c = hit.clip;
+  if (!S.selIds.has(t.id)) selectOnly(t.id);
+  S.selectedId = t.id;
+  S.selClip = { trackId: t.id, clipId: c.id };
+  layout();
+  const inside = S.playhead > c.start + 0.02 && S.playhead < c.start + c.length - 0.02;
+  const items = [
+    { label: '❌ 刪除這一段', danger: true, action: () => { S.selClip = { trackId: t.id, clipId: c.id }; if (deleteSelectedClip()) toast('已刪除這一段錄音（Ctrl+Z 可以復原）', 'ok', 5000); } },
+  ];
+  if (inside) items.push({ label: '✂ 從播放線的位置切開', action: () => { S.selClip = { trackId: t.id, clipId: c.id }; splitAtPlayhead(); } });
+  else items.push({ label: '✂ 切開（先點一下要切的位置，讓播放線停在那裡）', action: () => toast('先在這段錄音上點一下要切開的位置（播放線會移過去），再長按選「切開」', '', 6000) });
+  items.push({ label: '⧉ 在後面複製一份', action: () => {
+    const end = Math.max(...t.clips.map(x => x.start + x.length));
+    t.clips.push({ ...c, id: uid(), start: Math.max(end, c.start + c.length) });
+    t.clips.sort((a, b) => a.start - b.start);
+    commit(); layout(); toast('已在後面複製一份（Ctrl+Z 可以復原）', 'ok', 4000);
+  } });
+  items.push({ label: '🧹 清空整軌的錄音', action: () => clearTracksAsk([t]) });
+  items.push({ label: '🎵 把錄音轉成音符', action: () => openConvert(t) });
+  showMenu(e.clientX, e.clientY + 4, items);
 }
 
 // ✂ 在播放線的位置把錄音切開
@@ -838,7 +1071,7 @@ function splitAtPlayhead() {
     S.selClip = { trackId: t.id, clipId: right.id };
   }
   commit(); layout();
-  toast('已切開。點一下要刪掉的那一段，按 Delete 就會刪除。', 'ok');
+  toast(IS_IOS ? '已切開。長按要刪掉的那一段，選「刪除這一段」。' : '已切開。點一下要刪掉的那一段，按 Delete（或按右鍵）就會刪除。', 'ok', 5000);
 }
 // 自己判斷「點兩下」：兩下之間手稍微動一點（觸控板輕點兩下）也算
 let lastTap = null;
@@ -1182,12 +1415,12 @@ function drawLane(t, c) {
       }
     } else if (!rec) {
       g.fillStyle = cssVar('--muted'); g.font = '12px Inter, "Noto Sans TC", system-ui';
-      g.fillText(t.source === 'usb' ? '按左邊的紅點準備錄音，再按上方的錄音鍵，彈電鋼琴就會錄進來' : (IS_IOS ? '點兩下這裡（或左邊的 🎹）打開音符編輯器' : '點兩下這裡（或按 E、左邊的 🎹）打開音符編輯器'), X(0) + 12, h / 2 + 4);
+      g.fillText(t.source === 'usb' ? '點一下這一軌選取它，再按上方的錄音鍵，彈電鋼琴就會錄進來' : (IS_IOS ? '點兩下這裡（或左邊的 🎹）打開音符編輯器' : '點兩下這裡（或按 E、左邊的 🎹）打開音符編輯器'), X(0) + 12, h / 2 + 4);
     }
   }
   if (t.type === 'audio' && !t.clips?.length && !rec) {
     g.fillStyle = cssVar('--muted'); g.font = '12px Inter, "Noto Sans TC", system-ui';
-    g.fillText('按左邊的紅點準備錄音，再按上方的錄音鍵開始錄', X(0) + 12, h / 2 + 4);
+    g.fillText('點一下這一軌選取它，再按上方的錄音鍵開始錄', X(0) + 12, h / 2 + 4);
   }
   g.globalAlpha = 1;
   // 往右拖曳「重複」時的預覽
@@ -1325,7 +1558,20 @@ function flashBeat(idx) {
 }
 function showCountdown(n) {
   const el = $('countdown');
-  if (n == null) { el.hidden = true; return; }
+  if (n == null) {
+    // 預備拍數完、開始錄：閃一下「● 錄音中」
+    if (!el.hidden && S.recording && !el.classList.contains('cd-go')) {
+      el.className = 'cd-go'; el.textContent = '● 錄音中';
+      window.studioNative?.haptic?.();
+      clearTimeout(showCountdown.t); showCountdown.t = setTimeout(() => { el.hidden = true; el.className = ''; }, 900);
+      return;
+    }
+    if (!el.classList.contains('cd-go')) el.hidden = true;
+    return;
+  }
+  if (el.dataset.n !== String(n) || el.hidden) { window.studioNative?.haptic?.(); navigator.vibrate?.(8); }
+  el.dataset.n = n;
+  el.className = '';
   el.innerHTML = `${n}<small>預備拍</small>`;
   el.hidden = false;
 }
@@ -1578,10 +1824,11 @@ $('metroVol').oninput = (e) => { S.settings.metro_volume = +e.target.value; if (
 $('metroVol').onchange = () => saveSettings();
 
 // ------------------------------------------------------------ 錄音
+// 選這一軌當錄音目標（麥克風錄音軌會順便打開麥克風、顯示音量）
 async function toggleArm(t) {
   if (S.recording) return;
-  if (S.armedId === t.id) { disarm(); renderTracks(); layout(); return; }
   disarm();
+  selectOnly(t.id, false);
   S.armedId = t.id;
   if (t.type === 'audio') {
     try {
@@ -1619,8 +1866,19 @@ function startMeter() {
 async function startRecording() {
   if (S.recording) return stopRecording();
   if (S.playing) stopTransport();
-  const t = getTrack(S.armedId);
-  if (!t) { toast('請先在要錄的那一軌按左邊的紅點，再按錄音鍵。沒有音軌的話，先按上方的「錄音軌」或「USB 鍵盤軌」。', 'err', 7000); return; }
+  syncArm();
+  let t = getTrack(S.armedId);
+  if (!t && !S.proj.tracks.some(canRecInto)) {
+    // 還沒有可以錄的音軌：自動新增一條「鍵盤彈奏」
+    t = addTrack({ type: 'midi', source: 'typing', name: uniqueName('鍵盤彈奏'), instrument: 'acoustic_grand_piano', program: 0, notes: [] });
+    selectOnly(t.id, false); commit(); renderAll(); syncArm();
+    toast(`已新增「${t.name}」，開始錄音`, 'ok', 3000);
+  }
+  if (!t) {
+    toast('有好幾條音軌，請先點一下要錄的那一軌，再按錄音鍵。', 'err', 6000);
+    document.querySelectorAll('.track .hdr').forEach(h => { h.classList.remove('hint-flash'); void h.offsetWidth; h.classList.add('hint-flash'); });
+    return;
+  }
   if (t.type === 'audio') await remindHeadphones();
   await engine.init();
   const from = Math.max(0, S.playhead);
@@ -1733,8 +1991,14 @@ async function stopRecording() {
         qmsg = '，已自動對齊拍子（按 Ctrl+Z 可以回到原本彈的樣子）';
       }
       t.notes = (t.notes || []).concat(fresh).sort((a, b) => a.start - b.start);
+      let conv = '';
+      if (t.source === 'ai' || t.source === 'drummer') {
+        // 錄進伴奏軌／鼓手軌：變成一般音符軌，之後按 ✨ 或調整鼓手時才不會把你彈的蓋掉
+        conv = t.source === 'ai' ? '。這一軌已變成一般音符軌，之後再按 ✨ 不會被換掉' : '。這一軌已變成一般音符軌（鼓手設定不再自動產生）';
+        t.source = 'blank'; delete t.role;
+      }
       commit();
-      toast(`錄到 ${rec.notes.length} 個音${qmsg}`, 'ok', qmsg ? 6000 : 4200);
+      toast(`錄到 ${rec.notes.length} 個音${qmsg}${conv}`, 'ok', (qmsg || conv) ? 7000 : 4200);
     } else toast('沒有收到任何琴鍵訊號。請確認電鋼琴有接上，並在 ⚙ 設定選對裝置。', 'err', 7000);
   }
   S.recording = null;
@@ -1774,7 +2038,7 @@ async function selfCheck(t) {
   const a = await engine.selfTest();
   res.push(a.level > 0.01 ? '聲音OK' : `聲音沒出來(${a.state},${a.level.toFixed(4)})`);
   // 錄音：按下錄音鍵後，播放線要開始跑
-  S.armedId = t.id; renderTracks(); layout();
+  selectOnly(t.id); renderTracks(); layout();
   const p0 = S.playhead;
   const tStart = performance.now();
   startRecording();
@@ -1788,7 +2052,7 @@ async function selfCheck(t) {
   res.push(ok ? `錄音OK(等${waited}ms)` : `錄音沒開始(rec=${!!S.recording},play=${S.playing},等${waited}ms,${p0.toFixed(2)}→${S.playhead.toFixed(2)})`);
   res.push('音色[' + inst + ']');
   if (S.recording) await stopRecording(); else if (S.playing) stopTransport();
-  disarm(); renderTracks(); layout();
+  renderTracks(); layout();
   showSelfCheck('自我檢查：' + res.join('／'));
 }
 // ------------------------------------------------------------ 觸控（iPad／iPhone）
@@ -1804,6 +2068,15 @@ function setupTouch() {
   // 框選模式（觸控沒有 Shift 鍵）
   $('edBox').onclick = () => { roll.boxMode = !roll.boxMode; $('edBox').classList.toggle('on', roll.boxMode); };
   if (IS_IOS) {
+    $('selBarHint').textContent = '在下方一起刪除、複製；長按任何一軌可以結束多選';
+    $('edHint').textContent = '點空白處新增・拖曳移動・拖右邊緣改長度・長按音符有選單（刪除、複製、升降）・「⬚ 框選」選好幾個・在最上面的尺規左右拖曳可以選一段';
+    iosFixDom(document.body);
+    // 之後畫面上新出現的文字（選單、對話框、音軌）也換成觸控用語
+    new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !n.classList?.contains('toast')) iosFixDom(n); })
+      .observe(document.body, { childList: true, subtree: true });
+    // 分割畫面縮太窄：版面放不下，請使用者把畫面拉寬
+    const narrow = () => document.body.classList.toggle('too-narrow', innerWidth < 760);
+    window.addEventListener('resize', narrow); narrow();
     const sh = document.getElementById('scrollHint');
     if (sh) sh.textContent = '畫面左右移動：一根手指拖曳空白處；兩根手指捏合可以縮放；長按音符或片段可以叫出選單。播放時畫面會自動跟著播放線。';
     $('btnBt').onclick = () => window.studioNative.pairBluetooth();
@@ -2147,6 +2420,8 @@ $('btnExport').onclick = (e) => {
 // ------------------------------------------------------------ 音符編輯器
 const roll = new PianoRoll($('rollScroller'), {
   getTrack: () => getTrack(S.editorId),
+  isLongPress: () => gesture.lpFired,
+  penOnly: () => !!S.penSeen,
   beatsPerBar: () => S.proj ? bpb() : 4,
   preBeats: () => (S.proj && S.settings.count_in) ? bpb() : 0,
   getCurve: () => (S.settings.show_curve ? getTrack(S.editorId)?.curve : null),
@@ -2307,6 +2582,28 @@ $('qpApply').onclick = () => {
 };
 $('edUp').onclick = () => roll.transpose(1);
 $('edDown').onclick = () => roll.transpose(-1);
+// 音符編輯器裡長按（右鍵）音符：這個音符（或選取的音符）的選單
+$('rollScroller').addEventListener('contextmenu', (e) => {
+  const cv = e.target.closest('canvas');
+  if (!cv || !roll.track) return;
+  e.preventDefault();
+  const [x, y] = roll.pos(e);
+  const h = roll.hit(x, y);
+  if (!h) return;
+  if (!roll.sel.has(h.n)) { roll.sel.clear(); roll.sel.add(h.n); roll.draw(); }
+  const n = roll.sel.size;
+  const who = n > 1 ? `選取的 ${n} 個音` : '這個音';
+  showMenu(e.clientX, e.clientY + 4, [
+    { label: `❌ 刪除${who}`, danger: true, action: () => deleteNotes() },
+    { label: '📋 複製', action: () => copyNotes() },
+    { label: '⧉ 重複（接在後面）', action: () => dupNotes() },
+    { label: '♯ 升半音', action: () => roll.transpose(1) },
+    { label: '♭ 降半音', action: () => roll.transpose(-1) },
+    { label: '⬆ 升八度', action: () => roll.transpose(12) },
+    { label: '⬇ 降八度', action: () => roll.transpose(-12) },
+    { label: '🎯 對齊拍子', action: () => openQuantPanel() },
+  ]);
+});
 function copyNotes() {
   const n = roll.copy();
   const what = roll.range ? '這一段' : `${n} 個音符`;
@@ -3718,13 +4015,13 @@ function drawAuto(g, t, w, h) {
     g.globalAlpha = 1;
   }
 }
-function autoPointer(lane, t, e) {
+function autoPointer(lane, t, e, del = false) {
   const kind = S.autoView.kind;
   t.auto ||= {}; const pts = (t.auto[kind] ||= []);
   const r = lane.getBoundingClientRect(), h = r.height;
   const px = e.clientX - r.left, py = e.clientY - r.top;
   let hit = pts.findIndex(p => Math.hypot(X(beatToSec(p.b)) - px, autoY(kind, p.v, h) - py) < 8);
-  if (e.button === 2) { if (hit >= 0) { pts.splice(hit, 1); commit(); drawLane(t, lane); } return; }
+  if (del || e.button === 2) { if (hit < 0) hit = pts.findIndex(p => Math.hypot(X(beatToSec(p.b)) - px, autoY(kind, p.v, h) - py) < 22); if (hit >= 0) { pts.splice(hit, 1); commit(); drawLane(t, lane); } return; }
   const snap = (x) => Math.max(lowestBeat(), Math.round(secToBeat(SEC(x)) * 4) / 4);
   if (hit < 0) {
     pts.push({ b: snap(px), v: +autoV(kind, py, h).toFixed(3) });
@@ -3797,12 +4094,9 @@ function typingTrack() {
 }
 // 打開電腦鍵盤彈琴時，自動準備好一條音符軌（選取中的、或新增一條），並按好紅點
 function ensureTypingTrack() {
-  let t = typingTrack();
-  if (!t) {
-    const sel = getTrack(S.selectedId);
-    const armed = getTrack(S.armedId);
-    t = [armed, sel].find(x => x?.type === 'midi' && x.source !== 'drummer' && x.source !== 'ai');
-  }
+  // 錄到選取的那一軌；沒有選（或選的是錄音軌）就沿用上次、或新增一條
+  let t = recTarget();
+  if (t?.type !== 'midi') t = typingTrack();
   if (!t) {
     t = addTrack({ type: 'midi', source: 'typing', name: uniqueName('鍵盤彈奏'), instrument: 'acoustic_grand_piano', program: 0, notes: [] });
     toast('已新增一條「鍵盤彈奏」音符軌，' + (IS_IOS ? '按上方紅色的錄音鍵就能開始錄。' : '按錄音鍵（或 Enter）就能開始錄。'), 'ok', 5000);
@@ -3812,13 +4106,7 @@ function ensureTypingTrack() {
 }
 function armTyping(t) {
   if (S.recording) return;
-  if (S.armedId !== t.id) {
-    const was = getTrack(S.armedId);
-    disarm();
-    S.armedId = t.id;
-    if (was?.type === 'audio') toast(`原本準備錄音的是「${was.name}」，已改成準備錄「${t.name}」。`, '', 5000);
-    renderTracks(); layout();
-  }
+  if (S.armedId !== t.id) { selectOnly(t.id); }
 }
 function renderTyping() {
   // 會錄到哪一軌

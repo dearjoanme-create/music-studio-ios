@@ -1,5 +1,5 @@
 // 鋼琴捲簾編輯器（滑鼠、觸控、觸控筆都能用）
-import { quantizeNotes, isTriplet } from './quantize.js?v=2.6.2';
+import { quantizeNotes, isTriplet } from './quantize.js?v=2.7';
 const LOW = 21, HIGH = 108, ROW = 14, KEYW = 56, RULER = 22;
 const BLACK = new Set([1, 3, 6, 8, 10]);
 const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -118,12 +118,14 @@ export class PianoRoll {
     if (this.range) this.setRange(null);
     const h = this.hit(x, y);
     // 觸控：一指在空白處拖動＝捲動，點一下才新增音符；「框選」模式打開時拖動＝框選
-    if (e.pointerType === 'touch' && !h && !e.shiftKey && !this.boxMode) {
+    // 用過 Apple Pencil 之後：筆負責畫音符，手指只負責移動畫面
+    if (e.pointerType === 'touch' && (!h || this.o.penOnly?.()) && !e.shiftKey && !this.boxMode) {
       this.drag = { mode: 'tpan', cx: e.clientX, cy: e.clientY, sl: this.sc.scrollLeft, st: this.sc.scrollTop, x, y, moved: false };
       return;
     }
     if (h) {
-      if (e.shiftKey) { this.sel.has(h.n) ? this.sel.delete(h.n) : this.sel.add(h.n); }
+      // Shift＋點，或「框選」模式下用手指點：加選／取消
+      if (e.shiftKey || (this.boxMode && e.pointerType === 'touch')) { this.sel.has(h.n) ? this.sel.delete(h.n) : this.sel.add(h.n); }
       else if (!this.sel.has(h.n)) { this.sel.clear(); this.sel.add(h.n); }
       const items = [...this.sel].map(n => ({ n, start: n.start, pitch: n.pitch, dur: n.dur }));
       this.drag = { mode: h.edge ? 'resize' : 'move', items, b0: this.beatAt(x), p0: this.pitchAt(y), ref: h.n, moved: false };
@@ -234,7 +236,8 @@ export class PianoRoll {
     if (this._edgeRAF) { cancelAnimationFrame(this._edgeRAF); this._edgeRAF = null; }
     if (!d) return;
     if (d.mode === 'tpan') {
-      if (!d.moved && e.type === 'pointerup') this.addNoteAt(d.x, d.y);
+      // 長按叫出選單後放開、或用 Apple Pencil 時的手指：不新增音符
+      if (!d.moved && e.type === 'pointerup' && !this.o.isLongPress?.() && !this.o.penOnly?.()) this.addNoteAt(d.x, d.y);
       return;
     }
     if (d.mode === 'rsel') {
