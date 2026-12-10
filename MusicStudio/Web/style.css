@@ -641,3 +641,4 @@ body.ios #topbar .icon { min-width: 36px; }
   body.ios #topbar .group.right { margin-left: auto; }
 }
 body.ios #topbar .logo { display: none; }
+#lpLog { position: fixed; left: 8px; bottom: 4px; z-index: 99; font-size: 11px; color: #9fe39f; background: #111; padding: 2px 6px; border-radius: 6px; pointer-events: none; }

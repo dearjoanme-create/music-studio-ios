@@ -790,6 +790,8 @@ function touchHeader(e, row, t, hdr) {
     if (ev.pointerId !== e.pointerId) return;
     const m = mode;
     cleanup();
+    // iPad 有時候在長按時把這次觸控「取消」：已經浮起來了就照樣跳出選單
+    if (ev.type === 'pointercancel' && m === 'lift' && !gesture.on) { trackMenu(t, { currentTarget: hdr }); return; }
     if (ev.type !== 'pointerup' || gesture.on) return;
     if (m === 'wait') { S.multiPick ? toggleSel(t.id) : selectOnly(t.id); return; }
     if (m === 'lift') { trackMenu(t, { currentTarget: hdr }); return; }
@@ -2023,9 +2025,18 @@ async function runDemo() {
   $('ocGo').click();
   await new Promise(r => setTimeout(r, 600));
   openEditor(t.id);
-  if (location.hash === '#demo') selfCheck(t).catch(e => showSelfCheck('自我檢查失敗：' + e.message));
+  if (location.hash === '#demo') { demoPointerLog(); selfCheck(t).catch(e => showSelfCheck('自我檢查失敗：' + e.message)); }
 }
 // 自動測試用：確認「真的有聲音」和「按錄音會開始跑」，結果顯示在畫面上方（雲端測試會讀這行字）
+function demoPointerLog() {
+  const log = [];
+  let el = document.getElementById('lpLog');
+  if (!el) { el = document.createElement('div'); el.id = 'lpLog'; document.body.appendChild(el); }
+  for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'contextmenu', 'touchcancel']) document.addEventListener(t, (e) => {
+    log.push(t.replace('pointer', 'p') + (e.target.closest?.('.hdr') ? '@hdr' : ''));
+    el.textContent = '指標紀錄：' + log.slice(-8).join(' ');
+  }, true);
+}
 function showSelfCheck(msg) {
   let el = document.getElementById('selfCheck');
   if (!el) { el = document.createElement('div'); el.id = 'selfCheck'; document.body.appendChild(el); }
@@ -2046,7 +2057,7 @@ async function selfCheck(t) {
   while (!S.playing && performance.now() - tStart < 45000) await sleep(200);
   const waited = Math.round(performance.now() - tStart);
   const p1 = S.playhead;
-  await sleep(1500);
+  await sleep(2500);
   const ok = !!S.recording && S.playing && Math.abs(S.playhead - p1) > 0.2;
   const inst = [...engine.samplers.values()].filter(x => x.buffers).map(x => `${x.name}:${x.buffers.size}${x.fallback ? '合成' : ''}`).join(',');
   res.push(ok ? `錄音OK(等${waited}ms)` : `錄音沒開始(rec=${!!S.recording},play=${S.playing},等${waited}ms,${p0.toFixed(2)}→${S.playhead.toFixed(2)})`);

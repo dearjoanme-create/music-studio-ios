@@ -117,7 +117,12 @@ export function enableLongPress() {
   document.addEventListener('pointermove', (e) => { if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) { clearTimeout(timer); start = null; } }, true);
   const stop = () => { clearTimeout(timer); start = null; };
   document.addEventListener('pointerup', stop, true);
-  document.addEventListener('pointercancel', stop, true);
+  // iPad 長按時系統可能把觸控「取消」：手指沒移動的話，長按照樣算數（計時器不取消）
+  document.addEventListener('pointercancel', (e) => { if (!start || gesture.on) stop(); }, true);
+  // 擋掉 iPad 自己的長按動作（放大鏡、選字），按鈕和輸入框照常
+  if (document.body.classList.contains('ios')) document.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1 && e.target.closest?.('.hdr, .lane, #rollScroller, #ruler, #chordLane, #secLane') && !e.target.closest('button, input, select, a')) e.preventDefault();
+  }, { passive: false });
   // 長按看完說明（或叫出選單）之後放開，不要順便按到那個按鈕
   document.addEventListener('click', (e) => {
     if (gesture.lpFired && Date.now() - (gesture.lpAt || 0) < 3000) { e.stopPropagation(); e.preventDefault(); gesture.lpFired = false; }

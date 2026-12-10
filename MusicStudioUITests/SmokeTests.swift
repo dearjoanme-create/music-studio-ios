@@ -41,6 +41,8 @@ final class SmokeTests: XCTestCase {
             sleep(1)
             let rename = web.buttons.matching(NSPredicate(format: "label CONTAINS '改名'")).firstMatch
             shot(app, "07-長按音軌選單")
+            let lp = web.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '指標紀錄'")).firstMatch
+            if lp.exists { print("LPLOG: \(lp.label)") }
             XCTAssertTrue(rename.waitForExistence(timeout: 3), "長按音軌沒有跳出選單")
             // 點空白處關掉選單
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.95)).tap()
