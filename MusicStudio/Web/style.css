@@ -630,3 +630,14 @@ body.ios .rec-target { max-width: 110px; }
   #topbar .app-name { display: none; }
   .lcd-lbl { display: none; }
 }
+/* iPad：上方工具列擠一點；直拿（比較窄）時分成兩排 */
+body.ios #topbar { gap: 8px; padding: 0 10px; }
+body.ios #projSelect { max-width: 100px; }
+body.ios #btnCountIn, body.ios #btnTune { padding: 0 8px; font-size: 12.5px; }
+body.ios .group { gap: 6px; }
+body.ios #topbar .icon { min-width: 36px; }
+@media (max-width: 1100px) {
+  body.ios #topbar { flex-wrap: wrap; height: auto; row-gap: 6px; padding: 6px 10px; overflow: visible; }
+  body.ios #topbar .group.right { margin-left: auto; }
+}
+body.ios #topbar .logo { display: none; }

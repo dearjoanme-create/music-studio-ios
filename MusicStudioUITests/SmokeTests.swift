@@ -35,7 +35,7 @@ final class SmokeTests: XCTestCase {
         shot(app, "03-音軌")
 
         // iPad 的習慣：長按音軌名稱 → 跳出選單（有「改名」）
-        let name = web.textFields["小星星"].firstMatch
+        let name = web.descendants(matching: .any).matching(NSPredicate(format: "label == '小星星' OR value == '小星星'")).firstMatch
         if name.waitForExistence(timeout: 5) {
             name.press(forDuration: 0.9)
             sleep(1)
