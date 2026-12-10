@@ -35,8 +35,10 @@ final class SmokeTests: XCTestCase {
         shot(app, "03-音軌")
 
         // iPad 的習慣：長按音軌名稱 → 跳出選單（有「改名」）
-        let name = web.descendants(matching: .any).matching(NSPredicate(format: "label == '小星星' OR value == '小星星'")).firstMatch
-        if name.waitForExistence(timeout: 5) {
+        // 找左邊音軌欄裡的「小星星」（上方「錄到 小星星」那個不算）
+        let all = web.descendants(matching: .any).matching(NSPredicate(format: "label == '小星星' OR value == '小星星'"))
+        let name = all.allElementsBoundByIndex.first(where: { $0.frame.minX < 300 && $0.frame.minY > 120 }) ?? all.firstMatch
+        if name.exists {
             name.press(forDuration: 0.9)
             sleep(1)
             let rename = web.buttons.matching(NSPredicate(format: "label CONTAINS '改名'")).firstMatch

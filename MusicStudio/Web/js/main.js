@@ -2057,7 +2057,9 @@ async function selfCheck(t) {
   while (!S.playing && performance.now() - tStart < 45000) await sleep(200);
   const waited = Math.round(performance.now() - tStart);
   const p1 = S.playhead;
-  await sleep(2500);
+  // 預備拍時播放線先停在原地（畫面中間倒數），數完才開始走：最多等 8 秒看它有沒有走
+  const t1 = performance.now();
+  while (S.recording && S.playing && Math.abs(S.playhead - p1) <= 0.2 && performance.now() - t1 < 8000) await sleep(200);
   const ok = !!S.recording && S.playing && Math.abs(S.playhead - p1) > 0.2;
   const inst = [...engine.samplers.values()].filter(x => x.buffers).map(x => `${x.name}:${x.buffers.size}${x.fallback ? '合成' : ''}`).join(',');
   res.push(ok ? `錄音OK(等${waited}ms)` : `錄音沒開始(rec=${!!S.recording},play=${S.playing},等${waited}ms,${p0.toFixed(2)}→${S.playhead.toFixed(2)})`);
